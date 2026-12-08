@@ -4,15 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0E1116">
-  <meta name="description" content="Process first. Technology follows. DigitalRoot9 measures one process from the record you already keep (waiting, work that goes back, and cost in ringgit) so Malaysian manufacturing, warehousing, logistics and distribution teams fix first, then invest in Industry 4.0, automation or AI only where it pays.">
-  <meta property="og:title" content="DigitalRoot9 Consulting | Process Improvement &amp; Industry 4.0 for Malaysian Manufacturing, Warehousing, Logistics &amp; Distribution">
-  <meta property="og:description" content="Process first. Technology follows. We measure one process from the record you already keep, so you know what to fix first, before you spend on sensors, systems, automation or AI.">
+  <meta name="description" content="Process first. Technology follows. We measure one process from the records you already keep, in ringgit and hours, so you know what to fix first.">
+  <meta property="og:title" content="DigitalRoot9 Consulting | Process Measurement for Malaysian MSMEs, Software Sellers &amp; Trainers">
+  <meta property="og:description" content="Process first. Technology follows. We measure one process from the record you already keep — waiting, rework, cost in ringgit — so MSMEs, software sellers and trainers know exactly what to fix or build, before they spend.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://digitalroot9.com">
-  <title>DigitalRoot9 Consulting | Process Improvement &amp; Industry 4.0 for Malaysian Manufacturing, Warehousing, Logistics &amp; Distribution</title>
+  <link rel="canonical" href="https://digitalroot9.com">
+  <title>DigitalRoot9 Consulting | Process Measurement for Malaysian MSMEs, Software Sellers &amp; Trainers</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <!-- Inter 700 added: .eyebrow and .pillar .tag use weight 700 and were being faux-bolded -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
@@ -21,19 +23,18 @@
       --dark-bg-2: #151A22;
       --dark-text: #ECE8DF;
       --dark-muted: #B4B6AD;
-      --dark-blue: #7C93B3;
+      --dark-blue: #8DAFD4;
       /* Light (body) */
       --paper: #F7F5F0;
       --surface: #FFFFFF;
       --ink: #1A2330;
-      --ink-muted: #4A5565;
+      --ink-muted: #3D4D5E;
       --line: #E2DED3;
       --trust-blue: #1F4E79;
       --trust-blue-soft: rgba(31, 78, 121, .07);
       --orange-text: #C2410C;
-      /* Orange, reserved for primary buttons and "the leak" only */
-      --orange: #F97316;
-      --btn-text: #1A1208;
+      --orange: #E8650E;
+      --btn-text: #1A0E00;
       --font-display: "Sora", sans-serif;
       --font-body: "Inter", sans-serif;
       --shadow: 0 1px 2px rgba(26, 35, 48, .04), 0 8px 24px rgba(26, 35, 48, .06);
@@ -91,9 +92,7 @@
     }
     .button:hover { transform: translateY(-2px); }
     .button-primary { background: var(--orange); color: var(--btn-text); }
-    .button-primary:hover { background: #FB8B3C; }
-    .button-quiet { border-color: rgba(236, 232, 223, .4); color: var(--dark-text); }
-    .button-quiet:hover { border-color: var(--dark-blue); }
+    .button-primary:hover { background: #D45A09; }
     .arrow { font-size: 1.15em; line-height: 1; }
 
     /* ---------- Hero (dark) ---------- */
@@ -117,18 +116,17 @@
     .hero h1 { max-width: 680px; margin-top: 23px; }
     .hero h1 span { color: var(--dark-blue); }
     .hero-copy { max-width: 590px; margin-top: 25px; color: var(--dark-muted); font-size: 1.08rem; }
-    .hero-i40 {
+    .hero-callout {
       max-width: 590px; margin-top: 22px; padding: 16px 18px;
       border-left: 2px solid var(--dark-blue); background: rgba(124, 147, 179, .08);
       color: var(--dark-text); font-size: 1.02rem; line-height: 1.6;
     }
-    .hero-i40 strong { font-family: var(--font-display); font-weight: 600; }
+    .hero-callout strong { font-family: var(--font-display); font-weight: 600; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-    .text-link { align-self: center; padding: 0 6px; color: var(--dark-blue); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+    .text-link { align-self: center; padding: 0 2px; color: var(--dark-blue); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
     .text-link:hover { color: var(--dark-text); }
     .cta-block { margin-top: 32px; }
     .cta-note { margin-top: 12px; color: var(--ink-muted); font-size: .9rem; }
-    #contact form { background: var(--paper); }
     .hero-note { margin-top: 23px; color: var(--dark-muted); font-size: .8125rem; font-weight: 600; letter-spacing: .02em; }
     .leak-figure { margin: 0; }
     .leak-figure img { width: 100%; height: auto; border-radius: 10px; }
@@ -140,6 +138,8 @@
     .trust-items span { display: inline-flex; align-items: center; gap: 9px; color: var(--trust-blue); font-size: .98rem; font-weight: 600; }
     .trust-items span::before { content: ""; width: 16px; height: 16px; flex: 0 0 auto; border-radius: 50%;
       background: var(--trust-blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.2 8.3l2.5 2.5 5-5.2' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
+    .trust-summary { padding-bottom: 18px; text-align: center; }
+    .trust-summary p { margin: 0 auto; color: var(--ink-muted); font-size: .9rem; max-width: 72ch; }
 
     /* ---------- Sections ---------- */
     .section { padding: 96px 0; }
@@ -148,38 +148,36 @@
     .section-heading { max-width: 710px; }
     .section-heading h2 { margin-top: 15px; }
     .section-heading p { max-width: 630px; margin-top: 17px; color: var(--ink-muted); font-size: 1rem; }
-    .section-heading > .eyebrow { margin-bottom: 0; }
-    .section-heading.wide { max-width: 860px; }
 
     /* Do you recognise this? */
     #recognise { padding-top: 64px; }
     .recognise-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; max-width: 960px; margin-top: 36px; list-style: none; padding: 0; }
     .recognise-list li { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font-size: 1.02rem; box-shadow: var(--shadow); }
     .recognise-list li::before { flex: 0 0 auto; width: 8px; height: 8px; margin-top: 10px; border-radius: 50%; background: var(--trust-blue); content: ""; }
-    .diagram { max-width: 720px; margin-top: 44px; padding: 20px 20px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    .recognise-list.three { grid-template-columns: repeat(3, 1fr); margin-top: 20px; }
+    .story-card { max-width: 720px; margin: 32px 0 0; padding: 22px 24px; border-left: 3px solid var(--orange); border-radius: 0 10px 10px 0; background: var(--surface); box-shadow: var(--shadow); }
+    .story-card p { margin: 0; color: var(--ink); font-size: 1.05rem; line-height: 1.6; max-width: 62ch; }
+    .story-card footer { margin-top: 10px; color: var(--ink-muted); font-size: .8125rem; }
+    .curiosity-line { max-width: 720px; margin-top: 28px; color: var(--ink-muted); font-size: .975rem; font-style: italic; }
+    .diagram { max-width: 720px; margin-top: 20px; padding: 20px 20px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
     .diagram svg { width: 100%; height: auto; display: block; }
     .diagram-caption { margin-top: 10px; color: var(--ink-muted); font-size: .8125rem; }
 
-    /* Different on purpose */
+    /* Different on purpose / partner cards */
     .diff-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 980px; margin-top: 36px; }
     .diff-item { padding: 22px 24px; border: 1px solid var(--line); border-top: 3px solid var(--trust-blue); border-radius: 10px; background: var(--paper); }
     .diff-item:last-child { grid-column: 1 / -1; }
     .diff-item p { color: var(--ink-muted); font-size: 1rem; }
     .diff-item p strong { display: block; margin-bottom: 4px; color: var(--ink); font-family: var(--font-display); font-size: 1.08rem; font-weight: 600; }
 
-    /* Technology only helps */
-    .problem { display: grid; grid-template-columns: .85fr 1.15fr; gap: 95px; align-items: start; }
-    .problem .section-heading { position: sticky; top: 125px; }
-    .problem-copy { color: var(--ink-muted); font-size: 1.05rem; }
-    .problem-copy p + p { margin-top: 18px; }
-    .problem-callout { margin-top: 28px; padding: 18px 20px; border-left: 2px solid var(--trust-blue); background: var(--trust-blue-soft); color: var(--ink); font: 600 1.05rem/1.5 var(--font-display); }
+    /* Callout (shared) */
+    .callout { margin-top: 24px; padding: 16px 18px; border-left: 2px solid var(--trust-blue); background: var(--trust-blue-soft); color: var(--ink); font: 600 1.02rem/1.5 var(--font-display); }
 
     /* Industry 4.0 section */
     .i40-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
     .i40-copy { color: var(--ink-muted); font-size: 1.05rem; }
     .i40-copy p + p { margin-top: 18px; }
     .i40-copy .lead { color: var(--ink); font-size: 1.15rem; }
-    .i40-copy .closer { padding: 16px 18px; border-left: 2px solid var(--trust-blue); background: var(--trust-blue-soft); color: var(--ink); font-weight: 600; }
     .pillars { margin-top: 56px; }
     .pillars-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 20px; }
     .pillars-head h3 { font-size: 1.15rem; }
@@ -206,30 +204,29 @@
     .service-main p.key { color: var(--ink); }
     .service-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
     .service-tags span { padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink-muted); font-size: .75rem; font-weight: 600; letter-spacing: .05em; }
-    .service-after { max-width: 940px; margin-top: 22px; color: var(--ink-muted); font-size: 1rem; }
 
     /* How we work */
     .method-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: start; gap: 90px; }
     .method-intro { max-width: 470px; position: sticky; top: 125px; }
-    .method-intro p { margin-top: 19px; color: var(--ink-muted); }
+    .method-intro > p { margin-top: 19px; color: var(--ink-muted); }
     .method-list { border-top: 1px solid var(--line); }
+    .section-heading + .method-list { margin-top: 36px; }
     .method-item { display: grid; grid-template-columns: 48px 1fr; gap: 15px; padding: 22px 0; border-bottom: 1px solid var(--line); }
     .method-item > span { color: var(--trust-blue); font: 600 .8125rem var(--font-display); padding-top: 4px; }
     .method-item h3 { font-size: 1.1rem; letter-spacing: -.02em; }
     .method-item p { margin-top: 5px; color: var(--ink-muted); font-size: .95rem; }
 
-
-    /* What we need from you */
+    /* Copy blocks */
     .needs-copy { max-width: 720px; margin-top: 24px; color: var(--ink-muted); font-size: 1.05rem; }
     .needs-copy p + p { margin-top: 18px; }
     .needs-copy strong { color: var(--ink); }
 
     /* Who we help */
-    .audience-panel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 36px; }
-    .audience-card { position: relative; min-height: 170px; overflow: hidden; padding: 24px; border: 1px solid var(--line); border-top: 3px solid var(--trust-blue); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); transition: transform .2s ease; }
-    .audience-card:hover { transform: translateY(-3px); }
+    .audience-panel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
+    .audience-card { padding: 24px; border: 1px solid var(--line); border-top: 3px solid var(--trust-blue); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); }
     .audience-card h3 { font-size: 1.25rem; }
     .audience-card p { margin-top: 9px; color: var(--ink-muted); font-size: .95rem; }
+    .sectors-note { margin-top: 24px; color: var(--ink-muted); font-size: .95rem; }
 
     /* Who you will work with */
     .team-card { display: flex; gap: 22px; align-items: flex-start; max-width: 760px; margin-top: 32px; padding: 26px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
@@ -237,8 +234,6 @@
     .team-card p strong { color: var(--ink); }
 
     /* The investment */
-    .investment-copy { max-width: 720px; margin-top: 24px; color: var(--ink-muted); font-size: 1.05rem; }
-    .investment-copy p + p { margin-top: 18px; }
     .investment-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 960px; margin-top: 32px; }
     .investment-points div { padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
     .investment-points strong { display: block; color: var(--ink); font: 600 1rem var(--font-display); }
@@ -258,9 +253,9 @@
     .contact-copy { position: sticky; top: 125px; }
     .contact-copy h2 { margin-top: 15px; }
     .contact-copy p { margin-top: 19px; color: var(--ink-muted); }
-    .contact-promise { display: flex; align-items: center; gap: 11px; margin-top: 28px; color: var(--ink); font-size: .875rem; font-weight: 600; }
-    .contact-promise::before { width: 8px; height: 8px; flex: 0 0 auto; border-radius: 50%; background: var(--trust-blue); content: ""; }
-    form { padding: 28px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); }
+    .contact-promise { display: flex; align-items: flex-start; gap: 11px; margin-top: 28px; color: var(--ink); font-size: .875rem; font-weight: 600; }
+    .contact-promise::before { width: 8px; height: 8px; flex: 0 0 auto; margin-top: 7px; border-radius: 50%; background: var(--trust-blue); content: ""; }
+    form { padding: 28px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); box-shadow: var(--shadow); }
     .form-heading { margin-bottom: 21px; font: 600 1.1rem var(--font-display); }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .field { min-width: 0; margin-bottom: 15px; }
@@ -276,7 +271,14 @@
     .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
     .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 4px; }
     .form-note { color: var(--ink-muted); font-size: .8125rem; }
-    .mail-link { color: var(--trust-blue); text-decoration: underline; text-underline-offset: 3px; }
+    .mail-link { color: var(--trust-blue); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+    .nowrap { white-space: nowrap; }
+
+    /* Privacy */
+    .privacy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 32px; }
+    .privacy-grid h3 { font-size: 1.1rem; }
+    .privacy-grid .needs-copy { margin-top: 14px; font-size: .95rem; }
+    .privacy-grid .needs-copy p + p { margin-top: 12px; }
 
     /* Footer (dark) */
     .footer { padding: 25px 0; border-top: 1px solid rgba(236, 232, 223, .14); background: var(--dark-bg); color: var(--dark-muted); font-size: .8125rem; }
@@ -291,22 +293,27 @@
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr; gap: 48px; }
       .hero-copy { max-width: 690px; }
-      .problem, .method-grid, .contact-grid, .i40-grid { grid-template-columns: 1fr; gap: 40px; }
-      .problem .section-heading, .contact-copy, .method-intro { position: static; }
-      .audience-panel { grid-template-columns: 1fr 1fr; }
-      .recognise-list, .diff-list { grid-template-columns: 1fr; }
+      .method-grid, .contact-grid, .i40-grid, .privacy-grid { grid-template-columns: 1fr; gap: 40px; }
+      .contact-copy, .method-intro { position: static; }
+      .audience-panel { grid-template-columns: 1fr; }
+      .recognise-list, .recognise-list.three, .diff-list { grid-template-columns: 1fr; }
       .investment-points { grid-template-columns: 1fr; }
     }
     @media (max-width: 680px) {
       body { font-size: 16px; }
       .shell { width: min(100% - 34px, 1160px); }
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.6rem; }
+      .hero-actions .button, .cta-block .button, .form-actions .button { width: 100%; }
+      .diagram { padding: 14px 14px 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .diagram svg { min-width: 560px; }
       .nav { min-height: 68px; gap: 14px; }
       .nav-links { display: none; }
       .nav > .button { min-height: 48px; max-width: 180px; padding-inline: 12px; font-size: .875rem; line-height: 1.25; white-space: normal; text-align: center; }
       .hero { padding: 56px 0; }
       .hero-copy { font-size: 1rem; }
       .section { padding: 60px 0; }
-      .audience-panel, .pillar-grid { grid-template-columns: 1fr; }
+      .pillar-grid { grid-template-columns: 1fr; }
       .form-row { grid-template-columns: 1fr; gap: 0; }
       form { padding: 20px; }
       .service-main { padding: 22px; }
@@ -327,10 +334,11 @@
         <span>DigitalRoot9</span>
       </a>
       <div class="nav-links">
-        <a href="#industry40">Industry 4.0</a>
         <a href="#services">Consulting</a>
-        <a href="#partners">Partners</a>
         <a href="#approach">How we work</a>
+        <a href="#who-we-help">Who we help</a>
+        <a href="#partners">Software sellers &amp; trainers</a>
+        <a href="#industry40">Industry 4.0</a>
         <a href="#faq">Q&amp;A</a>
       </div>
       <a class="button button-primary" href="https://wa.me/60123991031?text=Hello%20DigitalRoot9%2C%20I%20would%20like%20to%20book%20a%20free%2015-minute%20process%20check" target="_blank" rel="noopener">Book a free 15-minute process check</a>
@@ -338,20 +346,19 @@
   </header>
 
   <main id="main">
+    <!-- 1. HERO -->
     <section class="hero" id="top">
       <div class="shell hero-grid">
         <div>
-          <div class="eyebrow">Process improvement &amp; Industry 4.0: Malaysia</div>
+          <div class="eyebrow">For Malaysian MSMEs, software sellers &amp; trainers</div>
           <h1>Process first. <span>Technology follows.</span></h1>
-          <p class="hero-copy">Find out where one process is losing ringgit to waiting and rework. Measured from the records you already keep, with the one fix to do first.</p>
-          <p class="hero-i40"><strong>Thinking about Industry 4.0? Start here.</strong> Measure first, so you know what to fix before you spend on sensors, systems, automation or AI.</p>
+          <p class="hero-copy">In a physical process, much of the loss often sits in one step &mdash; and not always the one the team expects. We measure it from the records you already keep, in ringgit and hours, so you know what to fix, build or train on before you spend.</p>
+          <p class="hero-callout"><strong>Your record is messy? That is where we start.</strong> We bring it together into one clean log, checked with you, before anything is measured. No new system needed.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="https://wa.me/60123991031?text=Hello%20DigitalRoot9%2C%20I%20would%20like%20to%20book%20a%20free%2015-minute%20process%20check" target="_blank" rel="noopener">Book a free 15-minute process check</a>
-            <a class="button button-quiet" href="mailto:patrick@digitalroot9.com">Email us</a>
-            <a class="text-link" href="#approach">See how we work</a>
           </div>
-          <p class="hero-note">Consultants, not software sellers.</p>
-          <p class="hero-note">In 15 minutes we&rsquo;ll tell you whether a diagnostic is worth doing on your process.</p>
+          <p class="hero-note">Prefer email? <a class="text-link" href="mailto:patrick@digitalroot9.com">patrick@digitalroot9.com</a></p>
+          <p class="hero-note">In 15 minutes we&rsquo;ll tell you whether a diagnostic is worth doing for your situation.</p>
         </div>
         <figure class="leak-figure">
           <img src="leak-map.svg" alt="Example diagram showing how a leak can hide between steps: Order, Wait, Rework, Delivery. Example only, not a client result.">
@@ -359,17 +366,21 @@
       </div>
     </section>
 
-    <div class="trust" aria-label="How we work with you">
+    <section class="trust" aria-label="How we work with you">
       <div class="shell trust-inner">
         <div class="trust-items">
           <span>Fixed fee agreed before work starts</span>
           <span>No lock-in</span>
           <span>We tell you if you don&rsquo;t need us</span>
-          <span>Works from records you already keep</span>
+          <span>Messy record? We bring it together first</span>
         </div>
       </div>
-    </div>
+      <div class="shell trust-summary">
+        <p>DigitalRoot9 measures one process from the records you already keep and shows, in ringgit, where it loses time and money &mdash; for MSMEs who want to fix it, software sellers who want a neutral baseline, and trainers who want to show their workshop moved the number.</p>
+      </div>
+    </section>
 
+    <!-- 2. THEIR WORLD FIRST -->
     <section class="section bg-paper" id="recognise">
       <div class="shell">
         <div class="section-heading">
@@ -379,29 +390,39 @@
         <ul class="recognise-list">
           <li>Jobs sit waiting for approval or material.</li>
           <li>Orders loop back for rework.</li>
-          <li>Goods wait at the dock or are handled twice.</li>
+          <li>Goods wait at the dock, or are handled twice.</li>
           <li>Re-picked or re-shipped because of errors.</li>
-          <li>Late deliveries, nobody knows which handoff.</li>
+          <li>Late deliveries, and nobody knows which handoff.</li>
           <li>Nobody can say what the waste costs per month.</li>
+          <li>Your client bought the system, but the process still loops back.</li>
+          <li>You ran the workshop. Nobody can say whether the number changed.</li>
         </ul>
+
+        <blockquote class="story-card">
+          <p>Picture a dispatch team where every order waits at the dock for a sign-off nobody tracks. Each wait feels small. Added up over a month, it can be days of work &mdash; and no report shows it.</p>
+          <footer>A common pattern, not a client result.</footer>
+        </blockquote>
+
+        <p class="curiosity-line">The diagram below shows that pattern. The step that costs you most is the one the report names.</p>
+
         <div class="diagram" role="img" aria-label="Example diagram: Receive, Wait at dock (time cost), Re-pick (labour cost), Dispatch. The wait step is highlighted. Example only, not a client result.">
           <svg viewBox="0 0 720 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
               <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 0 0 L 10 5 L 0 10 z" fill="#4A5565"></path>
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#3D4D5E"></path>
               </marker>
             </defs>
             <rect x="8" y="34" width="140" height="52" rx="8" fill="#FFFFFF" stroke="#E2DED3" stroke-width="1.5"></rect>
             <text x="78" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#1A2330">Receive</text>
-            <line x1="148" y1="60" x2="178" y2="60" stroke="#4A5565" stroke-width="1.5" marker-end="url(#arr)"></line>
-            <rect x="182" y="34" width="150" height="52" rx="8" fill="#B91C1C" stroke="#B91C1C" stroke-width="1.5"></rect>
+            <line x1="148" y1="60" x2="178" y2="60" stroke="#3D4D5E" stroke-width="1.5" marker-end="url(#arr)"></line>
+            <rect x="182" y="34" width="150" height="52" rx="8" fill="#C2410C" stroke="#C2410C" stroke-width="1.5"></rect>
             <text x="257" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#FFFFFF">Wait at dock</text>
-            <text x="257" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#B91C1C">time cost</text>
-            <line x1="332" y1="60" x2="362" y2="60" stroke="#4A5565" stroke-width="1.5" marker-end="url(#arr)"></line>
+            <text x="257" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#C2410C">time cost</text>
+            <line x1="332" y1="60" x2="362" y2="60" stroke="#3D4D5E" stroke-width="1.5" marker-end="url(#arr)"></line>
             <rect x="366" y="34" width="140" height="52" rx="8" fill="#FFFFFF" stroke="#E2DED3" stroke-width="1.5"></rect>
             <text x="436" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#1A2330">Re-pick</text>
-            <text x="436" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#4A5565">labour cost</text>
-            <line x1="506" y1="60" x2="536" y2="60" stroke="#4A5565" stroke-width="1.5" marker-end="url(#arr)"></line>
+            <text x="436" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#3D4D5E">labour cost</text>
+            <line x1="506" y1="60" x2="536" y2="60" stroke="#3D4D5E" stroke-width="1.5" marker-end="url(#arr)"></line>
             <rect x="540" y="34" width="140" height="52" rx="8" fill="#FFFFFF" stroke="#E2DED3" stroke-width="1.5"></rect>
             <text x="610" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#1A2330">Dispatch</text>
           </svg>
@@ -410,104 +431,81 @@
       </div>
     </section>
 
+    <!-- 3. POSITION -->
     <section class="section bg-surface" id="different">
       <div class="shell">
         <div class="section-heading">
           <div class="eyebrow">Our position</div>
           <h2>Different on purpose.</h2>
+          <p>Technology only helps when the work gets better. Adding another platform rarely fixes waiting, rework or double handling. So we start with the work itself.</p>
         </div>
         <div class="diff-list">
           <div class="diff-item"><p><strong>We tell you where the real constraint is.</strong> Whether it&rsquo;s the process or the tool, we say so &mdash; rather than sell you a build you do not need.</p></div>
-          <div class="diff-item"><p><strong>One process, measured from your own records.</strong> Not a whole-company programme. We find where time and money leak in ringgit and hours, from records you already have.</p></div>
+          <div class="diff-item"><p><strong>One process, measured from your own records.</strong> Not a whole-company programme. Every case, not a sample.</p></div>
           <div class="diff-item"><p><strong>Fix first, software second.</strong> Sometimes the fix is a clearer owner, a better sequence, or a different batch size &mdash; no software at all.</p></div>
-          <div class="diff-item"><p><strong>Recommend first, build second.</strong> You receive ranked recommendations and one fix first. If you proceed to implementation, it is scoped separately &mdash; no lock-in to us or to a tool.</p></div>
-          <div class="diff-item"><p><strong>Scope and fee agreed before work starts.</strong> Nothing starts until you approve the scope, deliverables, timeframe and fee.</p></div>
+          <div class="diff-item"><p><strong>Recommend first, build second.</strong> You receive ranked recommendations and one fix first. Any implementation is scoped separately &mdash; no lock-in to us or to a tool.</p></div>
+          <div class="diff-item"><p><strong>Not a fit for everyone.</strong> If your work has no repeatable physical process, or leaves no record at all &mdash; not even paper &mdash; we are probably not the right help, and we will say so.</p></div>
         </div>
         <div class="cta-block"><a class="button button-primary" href="https://wa.me/60123991031?text=Hello%20DigitalRoot9%2C%20I%20would%20like%20to%20book%20a%20free%2015-minute%20process%20check" target="_blank" rel="noopener">Book a free 15-minute process check</a></div>
       </div>
     </section>
 
-    <section class="section bg-paper" id="why">
-      <div class="shell problem">
-        <div class="section-heading">
-          <div class="eyebrow">The consulting challenge</div>
-          <h2>Technology only helps when the work gets better.</h2>
-        </div>
-        <div class="problem-copy">
-          <p>Waiting between steps, rework and double handling quietly drain capacity. Adding another platform rarely fixes the underlying process.</p>
-          <p>We start with the work itself: understand what happens today and identify the constraint. Technology is considered afterwards &mdash; as support for a sound process, never as a substitute for one.</p>
-          <div class="problem-callout">The objective is not more technology. It is simpler work, better decisions, and improvements your team can sustain.</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section bg-surface" id="industry40">
-      <div class="shell">
-        <div class="i40-grid">
-          <div class="section-heading">
-            <div class="eyebrow">Industry 4.0</div>
-            <h2>Industry 4.0 starts with knowing your process.</h2>
-          </div>
-          <div class="i40-copy">
-            <p class="lead">Industry 4.0 connects machines, systems and people, and decides from real data. That only helps if the data is about the process as it really runs &mdash; not as the chart on the wall says it runs.</p>
-            <p>Many Industry 4.0 projects struggle for a simple reason: the technology was added to a process that was already waiting, looping back and being handled twice. Technology performs best on a stable process. We establish that baseline first, so whatever you choose starts from a known position.</p>
-            <p>We start one step earlier. We study one important process, end to end, from your own records. Where it waits. Where work goes back. Which steps are skipped or done out of order. What it costs you, in ringgit and hours.</p>
-            <p>With that picture, your Industry 4.0 choices become clear &mdash; what to fix with a simple process change, what to connect digitally, and what, if anything, is worth automating. And if your process is already sound, we tell you, before you spend on technology you do not need.</p>
-            <p class="closer">No new system is needed to start. No sensor, platform or software has to be bought first.</p>
-          </div>
-        </div>
-
-        <div class="pillars">
-          <div class="pillars-head">
-            <h3>Where we sit among the Industry 4.0 technology areas</h3>
-            <span>We are consultants: we do not supply or install technology.</span>
-          </div>
-          <div class="pillar-grid">
-            <div class="pillar do">
-              <span class="tag">We do this</span>
-              <h4>Big Data &amp; Analytics</h4>
-              <p>We read the full record you already keep &mdash; every case, not a sample &mdash; and measure waiting, work that goes back, lead time, on-time delivery and cost in ringgit.</p>
-              <h4>System Integration</h4>
-              <p>One process measured across teams and systems, order to delivery, not one department at a time. We start from your ERP, MES or WMS exports where you have them.</p>
-            </div>
-            <div class="pillar">
-              <span class="tag">We prepare you for it</span>
-              <h4>IoT &middot; Cloud &middot; Automation</h4>
-              <p>We do not supply or install sensors, platforms or robots. We show you where waiting and rework actually cost money, so anything you do buy goes where it will pay &mdash; not everywhere.</p>
-              <p class="names">Fix the process, then digital handover, then automation &mdash; in that order, only where the numbers support it.</p>
-            </div>
-            <div class="pillar">
-              <span class="tag">Only after the fix</span>
-              <h4>Artificial Intelligence</h4>
-              <p>Our study is measurement from your record, not an AI tool. AI is considered last, after the process fix and digital handover, and only where the case supports it.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
+    <!-- 4. THE OFFER -->
     <section class="section bg-paper" id="services">
       <div class="shell">
         <div class="section-heading">
-          <div class="eyebrow">Consulting services</div>
+          <div class="eyebrow">Consulting service</div>
           <h2>From operational problem to one clear fix.</h2>
-          <p>Structured consulting that starts with one process and one clear fix.</p>
         </div>
         <article class="service-main">
-          <span class="service-number">01 / ONE-PROCESS DIAGNOSTIC</span>
+          <span class="service-number">A ONE-PROCESS DIAGNOSTIC</span>
           <h3>One-process diagnostic</h3>
-          <p class="key">We study one major process in your business, end to end, and measure how it really runs from the record you already keep &mdash; every case, not a sample.</p>
+          <p class="key">We study one major process &mdash; order to delivery, receive to dispatch, or invoice to payment &mdash; end to end, from the record you already keep.</p>
           <p>You get where time and money leak, in ringgit and hours: waiting at each step, work that goes back, lead time, and how often delivery is on time. The gaps are ranked, and the report names one fix to do first.</p>
-          <p>This is the data and measurement step of Industry 4.0 &mdash; done before any technology is bought, so the fix, and any later digital or automation step, is aimed at the loss that costs you most.</p>
+          <p>It is the data and measurement step of Industry 4.0, done before any technology is bought &mdash; so anything you do later is aimed at the loss that costs you most.</p>
           <div class="service-tags" aria-label="Service scope">
-            <span>PROCESS STUDY</span><span>GAP ANALYSIS</span><span>STANDARD WORK</span>
+            <span>RECORD CLEAN-UP</span><span>PROCESS STUDY</span><span>GAP ANALYSIS</span><span>STANDARD WORK</span>
           </div>
         </article>
-        <p class="service-after">After the diagnostic, only if it makes sense and only as a separate job: fix the process first, then digital handover, then workflow automation and, last, AI tools. Only where the case supports it.</p>
       </div>
     </section>
 
-    <section class="section bg-surface" id="report">
+    <!-- 5. HOW IT WORKS (merged: record + approach) -->
+    <section class="section bg-surface" id="approach">
+      <div class="shell method-grid">
+        <div class="method-intro">
+          <div class="eyebrow">How we work</div>
+          <div class="section-heading"><h2>Measure first. You decide what to fix.</h2></div>
+          <p>Most firms already keep the record. It is just spread across paper job cards, Excel, WhatsApp, Word files, a system export and photos of forms. That is normal. We do not ask you to change how you work, or to buy a new system first.</p>
+          <p class="callout">No clean log, no measurement. The analysis is only as honest as the record it stands on.</p>
+        </div>
+        <div class="method-list">
+          <article class="method-item">
+            <span>01</span>
+            <div><h3>Bring the record together</h3><p>Paper, Excel, WhatsApp, Word, CSV, system exports, scanned PDFs and photos of forms. Photos and scans are read on our own machine. We use AI-enabled data normalisation to sort it all into one log: case, step and time. The measurement itself comes from your record, not from the AI.</p></div>
+          </article>
+          <article class="method-item">
+            <span>02</span>
+            <div><h3>Check it with you</h3><p>Exact duplicates are removed. Where the same step shows two different times, we keep both and flag it. Where a date has no time, we leave the time blank. Where a date could be read two ways, we flag it. We never invent a time or fill a gap by guessing.</p></div>
+          </article>
+          <article class="method-item">
+            <span>03</span>
+            <div><h3>Listen &amp; map</h3><p>Understand your goals, then trace how the work really runs with the people who do it.</p></div>
+          </article>
+          <article class="method-item">
+            <span>04</span>
+            <div><h3>Measure the waste</h3><p>We put a ringgit number on every wait and every piece of work that goes back. No opinion, no survey &mdash; the record does the talking. Orders that have not finished are shown as pending, with what is still missing.</p></div>
+          </article>
+          <article class="method-item">
+            <span>05</span>
+            <div><h3>One fix first &mdash; then you decide</h3><p>The report names the single biggest fix and what it should save. The saving is a projection, not a promise. If you want the fix done, that is a separate job. Digital handover, then automation or AI, come after that, only where the numbers support it.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. REPORT -->
+    <section class="section bg-paper" id="report">
       <div class="shell">
         <div class="section-heading">
           <div class="eyebrow">What you get</div>
@@ -524,34 +522,7 @@
       </div>
     </section>
 
-    <section class="section bg-paper" id="approach">
-      <div class="shell method-grid">
-        <div class="method-intro">
-          <div class="eyebrow">How we work</div>
-          <div class="section-heading"><h2>Measure first. You decide what to fix.</h2></div>
-          <p>We study one process from your own records. You get the numbers, the ranking, and one fix first. What happens next is your call.</p>
-        </div>
-        <div class="method-list">
-          <article class="method-item">
-            <span>01</span>
-            <div><h3>Listen &amp; map</h3><p>Understand your goals, then trace how the work really runs with the people who do it.</p></div>
-          </article>
-          <article class="method-item">
-            <span>02</span>
-            <div><h3>Measure the waste</h3><p>We read the record you already keep and put a ringgit number on every wait and every piece of work that goes back. No opinion. No survey. The record does the talking.</p></div>
-          </article>
-          <article class="method-item">
-            <span>03</span>
-            <div><h3>One fix first</h3><p>The report names the single biggest fix and what it should save. The saving is a projection, not a promise. You decide whether to do it.</p></div>
-          </article>
-          <article class="method-item">
-            <span>04</span>
-            <div><h3>You decide what happens next</h3><p>If you want the fix done, that is a separate job, scoped and priced on its own. Digital handover, then automation or AI, come after that, only where the numbers support it. The report is yours either way.</p></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
+    <!-- 7. WHAT WE NEED -->
     <section class="section bg-surface" id="needs">
       <div class="shell">
         <div class="section-heading">
@@ -559,85 +530,149 @@
           <h2>What we need from you.</h2>
         </div>
         <div class="needs-copy">
-          <p><strong>What we need from you:</strong> a few hours of your time and your team&rsquo;s, and the records the process already produces. No new system is needed to start. Paper, Excel or a system export are all fine. No software is required.</p>
-          <p>If you already use an ERP, MES or WMS, we start from its reports and join the process up across those systems, end to end. A system records the delay, but it doesn&rsquo;t fix it. That joined-up view &mdash; one case, across every handover &mdash; is what a single system screen rarely shows, and it is where most waiting hides.</p>
+          <p>A few hours of your time and your team&rsquo;s, and the records the process already produces &mdash; in whatever form they are in.</p>
+          <p>If you already use an ERP, MES or WMS, we start from its reports and join the process up across those systems. A system records the delay, but it doesn&rsquo;t fix it. That joined-up view &mdash; one case, across every handover &mdash; is what a single system screen rarely shows, and it is where most waiting hides.</p>
+          <p><strong>What we do not ask of you:</strong></p>
         </div>
+        <ul class="recognise-list three">
+          <li>No licence to buy.</li>
+          <li>No slowdown to your operations.</li>
+          <li>No dedicated team needed.</li>
+        </ul>
       </div>
     </section>
 
+    <!-- 8. WHO WE HELP -->
     <section class="section bg-paper" id="who-we-help">
       <div class="shell">
         <div class="section-heading">
           <div class="eyebrow">Who we help</div>
-          <h2>Manufacturing, warehousing, logistics and distribution.</h2>
-          <p>We work with manufacturers, warehouses, logistics operators and distributors in Malaysia and beyond: businesses where physical work moves through many handoffs. Not sure it fits? Message us with your process and we will say honestly.</p>
+          <h2>MSMEs, software sellers and trainers.</h2>
+          <p>Each gets the same thing: one process measured from the records that already exist, with the losses ranked in ringgit and hours. Not sure it fits? Message us and we will say honestly.</p>
         </div>
         <div class="audience-panel">
           <article class="audience-card">
-            <h3>Manufacturing</h3>
-            <p>Approvals, job cards, rework loops</p>
+            <h3>MSMEs</h3>
+            <p>Manufacturing, warehousing, logistics and distribution. You want to know where one process is losing ringgit &mdash; and what to fix first, before you spend on technology.</p>
           </article>
           <article class="audience-card">
-            <h3>Warehousing</h3>
-            <p>Receiving, picking, re-picks</p>
+            <h3>Software sellers &amp; ERP vendors</h3>
+            <p>You need a neutral baseline before you build, and evidence after. We measure the process; you build on what the numbers show.</p>
           </article>
           <article class="audience-card">
-            <h3>Logistics</h3>
-            <p>Dispatch, delivery, waiting at handoffs</p>
-          </article>
-          <article class="audience-card">
-            <h3>Distribution</h3>
-            <p>Orders, stock, returns</p>
+            <h3>Trainers &amp; consultants</h3>
+            <p>You want to show your workshop moved the number. We benchmark the process before and after, in ringgit and hours, so the effect is visible.</p>
           </article>
         </div>
+        <p class="sectors-note">Sectors served: manufacturing, warehousing, logistics, distribution &mdash; any business where physical work moves through several handoffs.</p>
       </div>
     </section>
 
+    <!-- 9. PARTNERS -->
     <section class="section bg-surface" id="partners">
       <div class="shell">
         <div class="section-heading">
-          <div class="eyebrow">For partners</div>
-          <h2>For software houses, ERP vendors and trainers.</h2>
+          <div class="eyebrow">For software sellers &amp; trainers</div>
+          <h2>A neutral baseline, before and after.</h2>
+          <p>We measure the process. You build, sell or train on what the numbers show. That is the boundary, and we hold it in both directions.</p>
         </div>
-        <div class="needs-copy">
-          <p>A neutral baseline before you build or train, and, as a separate job, a re-measure after. You get a documented starting point and evidence of whether your work moved the number.</p>
-          <p><strong>Trainers:</strong> benchmark a process before or after your workshop, so the effect shows in ringgit and hours.</p>
-          <p>We recommend no tools and sell none. We measure the process; you build or train on what the numbers prove.</p>
+        <div class="diff-list">
+          <div class="diff-item">
+            <p><strong>Software houses &amp; ERP vendors</strong> A documented process baseline before the build and, as a separate job, a re-measure after. We recommend no tools and sell none. We are not a software house, and we do not tell your client not to buy.</p>
+          </div>
+          <div class="diff-item">
+            <p><strong>Trainers &amp; consultants</strong> Benchmark the process before your workshop and re-measure after. The effect shows in ringgit and hours, not just participant feedback. We train no one. We measure.</p>
+          </div>
+          <div class="diff-item">
+            <p><strong>What you get in both cases</strong> A starting point your client can see, a measurement your client can verify, and evidence of whether your work moved the number. The re-measure is priced on its own. No lock-in to us or to any tool.</p>
+          </div>
+        </div>
+        <div class="cta-block">
+          <a class="button button-primary" href="https://wa.me/60123991031?text=Hello%20DigitalRoot9%2C%20I%20would%20like%20to%20discuss%20a%20process%20baseline%20for%20a%20client" target="_blank" rel="noopener">Ask about a process baseline</a>
+          <p class="cta-note">Tell us about the client and the process. We will say in 15 minutes whether a diagnostic fits.</p>
         </div>
       </div>
     </section>
 
-    <section class="section bg-paper" id="team">
+    <!-- 10. INDUSTRY 4.0 (trimmed) -->
+    <section class="section bg-paper" id="industry40">
+      <div class="shell">
+        <div class="i40-grid">
+          <div class="section-heading">
+            <div class="eyebrow">Industry 4.0</div>
+            <h2>Industry 4.0 starts with knowing your process.</h2>
+          </div>
+          <div class="i40-copy">
+            <p class="lead">Industry 4.0 connects machines, systems and people, and decides from real data. That only helps if the data describes the process as it really runs &mdash; not as the chart on the wall says it runs.</p>
+            <p>Many projects struggle because technology was added to a process that was already waiting, looping back and being handled twice. We establish the baseline first. Then your choices become clear: what to fix with a simple change, what to connect digitally, and what, if anything, is worth automating.</p>
+            <p class="callout">No sensor, platform or software has to be bought first.</p>
+          </div>
+        </div>
+
+        <div class="pillars">
+          <div class="pillars-head">
+            <h3>Where we sit among the Industry 4.0 technology areas</h3>
+            <span>We are consultants: we do not supply or install technology.</span>
+          </div>
+          <div class="pillar-grid">
+            <div class="pillar do">
+              <span class="tag">We do this</span>
+              <h4>Big Data &amp; Analytics</h4>
+              <p>We read the full record &mdash; every case, not a sample &mdash; and measure waiting, work that goes back, lead time, on-time delivery and cost in ringgit.</p>
+              <h4>System Integration</h4>
+              <p>One process measured across teams and systems, order to delivery, not one department at a time.</p>
+            </div>
+            <div class="pillar">
+              <span class="tag">We prepare you for it</span>
+              <h4>IoT &middot; Cloud &middot; Automation</h4>
+              <p>We show you where waiting and rework actually cost money, so anything you do buy goes where it will pay &mdash; not everywhere.</p>
+              <p class="names">Fix the process, then digital handover, then automation &mdash; in that order.</p>
+            </div>
+            <div class="pillar">
+              <span class="tag">Only after the fix</span>
+              <h4>Artificial Intelligence</h4>
+              <p>Our study is measurement from your record, not an AI product. AI is considered last, and only where the case supports it.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. TEAM -->
+    <section class="section bg-surface" id="team">
       <div class="shell">
         <div class="section-heading">
           <div class="eyebrow">Your consultant</div>
           <h2>Who you will work with.</h2>
         </div>
+        <!-- TODO: add full name, a photo, and a LinkedIn link here -->
         <div class="team-card">
           <p><strong>Patrick</strong> leads every diagnostic personally, working from your records and with the people who run the process. He stays your point of contact through the agreed work.</p>
         </div>
       </div>
     </section>
 
-    <section class="section bg-surface" id="investment">
+    <!-- 12. INVESTMENT -->
+    <section class="section bg-paper" id="investment">
       <div class="shell">
         <div class="section-heading">
           <div class="eyebrow">The investment</div>
           <h2>A fee agreed before work starts.</h2>
         </div>
-        <div class="investment-copy">
-          <p>Engaging a consultant should never be a leap of faith. The report shows what the fix should save, in ringgit, so you can judge the fee against that number before you spend anything on the fix. We are not here to sell you a package or push a platform; we discuss the investment openly before any work begins, and if a simple change is all your process needs, that is exactly what we will recommend.</p>
-          <p>The saving is projected from your own record. Measure the same process again after the fix and the number is proved or corrected. Either way, you know. A re-measure is a separate job.</p>
+        <div class="needs-copy">
+          <p>Engaging a consultant should never be a leap of faith. The report shows what the fix should save, in ringgit, so you can judge the fee against that number. We discuss the investment openly before any work begins, and if a simple change is all your process needs, that is what we will recommend.</p>
+          <p>The saving is projected from your own record. Measure the same process again after the fix and the number is proved or corrected. Either way, you know.</p>
         </div>
         <div class="investment-points">
           <div><strong>Agreed up front</strong><span>Scope, deliverables, timeframe and fee, approved by you before anything starts.</span></div>
-          <div><strong>Judged in ringgit</strong><span>The report shows what the fix should save, so you weigh the fee against that number.</span></div>
-          <div><strong>No lock-in</strong><span>Any next step is scoped and priced on its own.</span></div>
+          <div><strong>Judged in ringgit</strong><span>You weigh the fee against what the fix should save.</span></div>
+          <div><strong>No lock-in</strong><span>Any next step, including a re-measure, is scoped and priced on its own.</span></div>
         </div>
       </div>
     </section>
 
-    <section class="section bg-paper" id="faq">
+    <!-- 13. FAQ -->
+    <section class="section bg-surface" id="faq">
       <div class="shell">
         <div class="section-heading">
           <div class="eyebrow">Questions and answers</div>
@@ -646,51 +681,61 @@
         <div class="faq-list">
           <details class="faq-item">
             <summary>What will I actually get?</summary>
-            <p>A clear picture of one important process in your business. Where work waits, where it is repeated, where it goes wrong, and what it costs you in time and money. You get a map of the process, the problems ranked, and one fix to do first. You decide what happens next.</p>
+            <p>A clear picture of one important process in your business: where work waits, where it is repeated, where it goes wrong, and what it costs in time and money. You get a map of the process, the problems ranked, and one fix to do first. You decide what happens next.</p>
           </details>
           <details class="faq-item">
             <summary>Will you try to sell me software or AI?</summary>
-            <p>No. We fix the process first. If a simple change fixes the problem, that is what we recommend. Software or AI comes only after the process is sound, and only if it really fixes the problem.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Is this Industry 4.0?</summary>
-            <p>It is the first step of it. Industry 4.0 decides from real data, connected across the whole process. Our study gives you that data for one process, with the losses ranked in ringgit. Technology choices come after that, with a clear target.</p>
+            <p>No. If a simple change fixes the problem, that is what we recommend. Software or AI comes only after the process is sound, and only if it really fixes the problem.</p>
           </details>
           <details class="faq-item">
             <summary>We are thinking of buying sensors, automation or AI. Should we buy first?</summary>
-            <p>No &mdash; measure first. If you buy first, the technology is aimed at a guess. A short study of one process shows where the money is actually lost, so you buy only what fixes that loss &mdash; or find that a simple process change fixes it with no purchase at all.</p>
+            <p>We would suggest measuring first. If you buy first, the technology is aimed at a guess. A short study of one process shows where the money is actually lost, so you buy only what fixes that loss &mdash; or find that a simple change fixes it with no purchase at all.</p>
           </details>
           <details class="faq-item">
             <summary>Do you install Industry 4.0 systems or sell software?</summary>
-            <p>No. We are consultants, not software sellers. We study the process and recommend the fix, in order: process first, digital handover second, automation or AI last and only where it pays. Supply, installation and build are separate work, by you or by a vendor you choose. We have no platform to push and no lock-in.</p>
+            <p>No. We are consultants, not software sellers. Supply, installation and build are separate work, by you or by a vendor you choose. We have no platform to push.</p>
           </details>
           <details class="faq-item">
             <summary>What if you find our process is fine?</summary>
-            <p>Then we tell you. If the benefit is not worth further work, we explain why, instead of selling you a build you do not need. You still keep the map and the findings.</p>
+            <p>Then we tell you. If further work is not worth it, we explain why. You still keep the map and the findings.</p>
           </details>
           <details class="faq-item">
             <summary>How is the fee decided?</summary>
-            <p>We agree it before work starts, after we understand the process, the scope, and what you will receive. There is no package to buy, and no software you must buy just to start a review. Nothing starts until you approve it.</p>
+            <p>We agree it before work starts, after we understand the process, the scope, and what you will receive. There is no package to buy. Nothing starts until you approve it.</p>
           </details>
           <details class="faq-item">
             <summary>How is my business information handled?</summary>
-            <p>In private. We agree what we need, who sees it, and how it is used, before we ask for it. If some information is missing, we tell you how that limits what we can conclude.</p>
+            <p>In private. We agree in writing what we need, who sees it, and how it is used, before we ask for it. Photos and scans of your forms are read on our own machine. We only accept de-identified records &mdash; no names or personal details. We do not share client names or results without written permission. If some information is missing, we tell you how that limits what we can conclude.</p>
+          </details>
+          <details class="faq-item">
+            <summary>I am a software seller. Will you tell my client not to buy?</summary>
+            <p>No. We are not a software house and we sell nothing. What your client buys &mdash; and from whom &mdash; is their call. We give them a documented baseline before the build and, if you want one, a re-measure after.</p>
+          </details>
+          <details class="faq-item">
+            <summary>I am a trainer. How does a measurement help me?</summary>
+            <p>It gives you a number to point at, before and after. We benchmark the process from the client&rsquo;s own records before your workshop. A separate re-measure afterwards shows whether the number changed &mdash; evidence that participant feedback alone cannot give.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can you work with both the MSME and their software vendor or trainer?</summary>
+            <p>Yes. The measurement belongs to the MSME. If a vendor or trainer also wants to use it, all three parties agree in writing what will be shared and how. We share no result with a third party without the MSME&rsquo;s written permission.</p>
           </details>
         </div>
-        <div class="cta-block"><a class="button button-primary" href="https://wa.me/60123991031?text=Hello%20DigitalRoot9%2C%20I%20would%20like%20to%20book%20a%20free%2015-minute%20process%20check" target="_blank" rel="noopener">Book a free 15-minute process check</a><p class="cta-note">Not sure it fits? In 15 minutes we&rsquo;ll tell you whether a diagnostic is worth doing.</p></div>
+        <div class="cta-block"><a class="button button-primary" href="https://wa.me/60123991031?text=Hello%20DigitalRoot9%2C%20I%20would%20like%20to%20book%20a%20free%2015-minute%20process%20check" target="_blank" rel="noopener">Book a free 15-minute process check</a><p class="cta-note">Not sure it fits? In 15 minutes we&rsquo;ll tell you whether a diagnostic is worth doing. If it is not a fit, a &lsquo;no thanks&rsquo; is genuinely fine.</p></div>
       </div>
     </section>
 
-    <section class="section bg-surface" id="contact">
+    <!-- 14. CONTACT -->
+    <section class="section bg-paper" id="contact">
       <div class="shell contact-grid">
         <div class="contact-copy">
           <div class="eyebrow">Start a conversation</div>
-          <h2>What could work better in your business?</h2>
-          <p>Tell us where work gets stuck or where AI might help. We&rsquo;ll discuss the context, desired outcomes, and a sensible next step.</p>
-          <p>Prefer email? Write to <a class="mail-link" href="mailto:patrick@digitalroot9.com" target="_blank" rel="noopener">patrick@digitalroot9.com</a></p>
-          <div class="contact-promise">Your details are used only to respond to your enquiry. If you submit, WhatsApp will open with your message ready &mdash; your details are then shared with WhatsApp when you tap Send.</div>
+          <h2>Tell us about the process you want measured.</h2>
+          <p>Tell us the process, the records you have, and what you are trying to find out. We will say in 15 minutes whether a diagnostic fits and what it would involve.</p>
+          <p>Prefer email? Write to <a class="mail-link" href="mailto:patrick@digitalroot9.com">patrick@digitalroot9.com</a></p>
+          <div class="contact-promise">Your details are used only to respond to your enquiry. If you submit, WhatsApp opens with your message ready &mdash; your details are shared with WhatsApp only when you tap Send. See our <a class="mail-link" href="#privacy">privacy notice</a>.</div>
         </div>
-        <form method="post">
+        <!-- action/enctype give a mailto fallback if JavaScript does not run -->
+        <form action="mailto:patrick@digitalroot9.com" method="post" enctype="text/plain">
           <div class="form-heading">Tell us a little about your business</div>
           <div class="honeypot" aria-hidden="true">
             <label for="_gotcha">Leave this field empty</label>
@@ -708,7 +753,7 @@
           </div>
           <div class="field">
             <label for="challenge">What would you like to improve?</label>
-            <textarea id="challenge" name="challenge" maxlength="500" placeholder="A process to improve, repetitive task, or AI opportunity…"></textarea>
+            <textarea id="challenge" name="challenge" maxlength="500" placeholder="Describe the process and what you want to find out. MSME, software seller or trainer — all welcome."></textarea>
           </div>
           <div class="form-actions">
             <button class="button button-primary" type="submit">Book a free 15-minute process check <span class="arrow" aria-hidden="true">↗</span></button>
@@ -718,17 +763,40 @@
       </div>
     </section>
 
-    <section class="section bg-paper" id="privacy">
+    <!-- Privacy notice in English + Bahasa Malaysia — PDPA s.7(3) requires both. English serves the global audience. -->
+    <section class="section bg-surface" id="privacy">
       <div class="shell">
         <div class="section-heading">
-          <div class="eyebrow">Privacy notice</div>
+          <div class="eyebrow">Privacy notice &middot; Notis privasi</div>
           <h2>How we handle your details.</h2>
         </div>
-        <div class="needs-copy">
-          <p><strong>What we collect:</strong> only what you type in the form on this page &mdash; your name, your phone / WhatsApp number, and what you would like to improve. We use it only to respond to your enquiry. We do not sell your details.</p>
-          <p><strong>WhatsApp:</strong> if you submit the form, WhatsApp opens with your message ready. Your details are shared with WhatsApp only when you tap Send in WhatsApp.</p>
-          <p><strong>Website visits:</strong> this site uses GoatCounter, a privacy-friendly analytics service, to count page visits. It does not run advertising tracking on this site.</p>
-          <p><strong>Business information:</strong> if you become a client, we agree in writing what we need, who sees it, and how it is used, before we ask for it.</p>
+        <div class="privacy-grid">
+          <div lang="en">
+            <h3>English</h3>
+            <div class="needs-copy">
+              <p><strong>Who we are:</strong> DigitalRoot9 Consulting, Malaysia. <span class="nowrap">Contact: <a class="mail-link" href="mailto:patrick@digitalroot9.com">patrick@digitalroot9.com</a>.</span></p>
+              <p><strong>What we collect:</strong> only what you type in the form on this page &mdash; your name, your phone / WhatsApp number, and what you would like to improve.</p>
+              <p><strong>Why:</strong> only to respond to your enquiry. We do not sell your details or pass them to anyone else.</p>
+              <p><strong>Required or optional:</strong> your name and phone number are needed so we can reply. Without them we cannot contact you. The other field is optional.</p>
+              <p><strong>WhatsApp:</strong> if you submit the form, WhatsApp opens with your message ready. Your details are shared with WhatsApp only when you tap Send.</p>
+              <p><strong>Website visits:</strong> this site uses GoatCounter, a privacy-friendly analytics service, to count page visits. There is no advertising tracking on this site.</p>
+              <p><strong>Your rights:</strong> you may ask to see, correct or delete your details, or ask how they are used, by writing to the email above.</p>
+              <p><strong>Business information:</strong> if you become a client, we agree in writing what we need, who sees it, and how it is used, before we ask for it. We only accept de-identified records &mdash; no names or personal details.</p>
+              <div lang="ms">
+            <h3>Bahasa Malaysia</h3>
+            <div class="needs-copy">
+              <p><strong>Siapa kami:</strong> DigitalRoot9 Consulting, Malaysia. Hubungi: <a class="mail-link" href="mailto:patrick@digitalroot9.com">patrick@digitalroot9.com</a>.</p>
+              <p><strong>Data yang kami kumpul:</strong> hanya maklumat yang anda isi dalam borang di halaman ini &mdash; nama anda, nombor telefon / WhatsApp anda, dan perkara yang ingin anda perbaiki.</p>
+              <p><strong>Tujuan:</strong> hanya untuk membalas pertanyaan anda. Kami tidak menjual butiran anda atau menyerahkannya kepada pihak lain.</p>
+              <p><strong>Wajib atau pilihan:</strong> nama dan nombor telefon anda diperlukan supaya kami dapat membalas. Tanpanya, kami tidak dapat menghubungi anda. Ruangan lain adalah pilihan.</p>
+              <p><strong>WhatsApp:</strong> jika anda menghantar borang, WhatsApp akan dibuka dengan mesej anda yang sedia untuk dihantar. Butiran anda dikongsi dengan WhatsApp hanya apabila anda menekan Hantar (Send).</p>
+              <p><strong>Lawatan laman web:</strong> laman ini menggunakan GoatCounter, perkhidmatan analitik yang menjaga privasi, untuk mengira lawatan halaman. Tiada penjejakan pengiklanan di laman ini.</p>
+              <p><strong>Hak anda:</strong> anda boleh meminta untuk melihat, membetulkan atau memadam butiran anda, atau bertanya bagaimana ia digunakan, dengan menulis ke e-mel di atas.</p>
+              <p><strong>Maklumat perniagaan:</strong> jika anda menjadi pelanggan, kami akan bersetuju secara bertulis tentang maklumat yang kami perlukan, siapa yang melihatnya, dan bagaimana ia digunakan, sebelum kami memintanya.</p>
+            </div>
+          </div>
+        </div>
+          </div>
         </div>
       </div>
     </section>
@@ -737,7 +805,7 @@
   <footer class="footer">
     <div class="shell footer-inner">
       <a class="brand" href="#top"><img src="Emblem_NB.png" alt=""><span>DigitalRoot9</span></a>
-      <span>Process improvement consulting. Malaysia.</span>
+      <span>Process measurement for MSMEs, software sellers &amp; trainers. Malaysia.</span>
       <a href="#privacy">Privacy notice</a>
       <span>© <span id="year"></span> DigitalRoot9</span>
     </div>
@@ -757,7 +825,7 @@
 
         var f = form.elements;
         var lines = [
-          "Hello DigitalRoot9, I would like to discuss improving my business processes.",
+          "Hello DigitalRoot9, I would like to discuss a process diagnostic.",
           "",
           "Name: " + f["name"].value,
           "Phone / WhatsApp: " + f["whatsapp"].value
@@ -775,6 +843,6 @@
       });
     })();
   </script>
-  <script data-goatcounter="https://digitalroot9-consulting.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script data-goatcounter="https://digitalroot9-consulting.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
