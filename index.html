@@ -32,8 +32,11 @@
       --line: #E2DED3;
       --trust-blue: #1F4E79;
       --trust-blue-soft: rgba(31, 78, 121, .07);
+      /* Teal = PDF brand accent (mere exposure: same brand colour as the profile PDF). Orange = action only, kept scarce so it draws the eye. */
+      --teal: #14919B;
+      --teal-soft: rgba(20, 145, 155, .08);
       --orange-text: #C2410C;
-      --orange: #E8650E;
+      --orange: #E67E22;
       --btn-text: #1A0E00;
       --font-display: "Sora", sans-serif;
       --font-body: "Inter", sans-serif;
@@ -47,7 +50,7 @@
       background: var(--paper);
       color: var(--ink);
       font-family: var(--font-body);
-      font-size: 17px;
+      font-size: 18px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
@@ -57,9 +60,10 @@
     h1, h2, h3, p { margin: 0; }
     p { max-width: 65ch; }
     h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -.015em; }
-    h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.1; }
-    h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.2; }
-    h3 { font-size: 1.25rem; line-height: 1.3; }
+    /* Type scale, numerology: every size reduces to digital root 9 — body 18, h3 18, h2 27–36, h1 36–54. */
+    h1 { font-size: clamp(36px, 5vw, 54px); line-height: 1.1; font-weight: 700; }
+    h2 { font-size: clamp(27px, 3.2vw, 36px); line-height: 1.2; }
+    h3 { font-size: 18px; line-height: 1.3; }
     :focus-visible { outline: 3px solid var(--trust-blue); outline-offset: 2px; }
     .shell { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
     .skip-link {
@@ -108,7 +112,7 @@
     .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 68px; }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 10px;
-      color: var(--trust-blue); font-size: .8125rem; font-weight: 700;
+      color: var(--teal); font-size: 13.5px; font-weight: 700;
       letter-spacing: .08em; text-transform: uppercase;
     }
     .eyebrow::before { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: currentColor; content: ""; }
@@ -184,9 +188,9 @@
     .pillars-head span { color: var(--ink-muted); font-size: .8125rem; }
     .pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .pillar { padding: 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); }
-    .pillar .tag { display: inline-block; margin-bottom: 14px; padding: 4px 10px; border-radius: 999px; background: var(--trust-blue-soft); color: var(--trust-blue); font-size: .72rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+    .pillar .tag { display: inline-block; margin-bottom: 14px; padding: 4px 10px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); font-size: 13.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
     .pillar.do { border-top: 3px solid var(--trust-blue); }
-    .pillar.do .tag { background: var(--trust-blue); color: #fff; }
+    .pillar.do .tag { background: var(--teal); color: #fff; }
     .pillar h4 { margin: 0 0 6px; font: 600 1.02rem/1.35 var(--font-display); color: var(--ink); }
     .pillar p { margin-bottom: 14px; color: var(--ink-muted); font-size: .9rem; line-height: 1.55; }
     .pillar p:last-child { margin-bottom: 0; }
@@ -300,10 +304,10 @@
       .investment-points { grid-template-columns: 1fr; }
     }
     @media (max-width: 680px) {
-      body { font-size: 16px; }
+      body { font-size: 18px; }
       .shell { width: min(100% - 34px, 1160px); }
-      h1 { font-size: 2rem; }
-      h2 { font-size: 1.6rem; }
+      h1 { font-size: 36px; }
+      h2 { font-size: 27px; }
       .hero-actions .button, .cta-block .button, .form-actions .button { width: 100%; }
       .diagram { padding: 14px 14px 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
       .diagram svg { min-width: 560px; }
