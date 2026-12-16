@@ -9,6 +9,7 @@ routes = [
 directory = "."
 binding = "ASSETS"
 run_worker_first = ["/api/*"]
+html_handling = "auto-trailing-slash"
 
 [observability]
 enabled = true
