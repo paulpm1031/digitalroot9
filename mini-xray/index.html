@@ -29,7 +29,7 @@
   }
 }
 *{box-sizing:border-box}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
@@ -65,6 +65,8 @@ h1 em{font-style:normal;color:var(--accent-ink)}
 .choice .go{display:inline-block;margin-top:12px;font-weight:800;color:var(--teal)}
 .drop{border:1.5px dashed var(--line);border-radius:14px;padding:18px;background:var(--panel2);text-align:left;transition:border-color .15s,background .15s}
 .drop.drag{border-color:var(--accent);background:var(--accent-soft)}
+.drop.rejected{border:2.5px solid var(--bad);background:var(--bad-soft)}
+.drop p strong{color:var(--ink)}
 .drop h3{margin:0 0 6px;font-size:1.05rem;font-weight:800}
 .drop p{margin:0;color:var(--muted);line-height:1.5;font-size:.94rem}
 .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;
@@ -81,6 +83,12 @@ h1 em{font-style:normal;color:var(--accent-ink)}
 .fileline b{word-break:break-all}
 .error{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--bad-soft);color:var(--bad);line-height:1.55;font-size:.95rem}
 .error.show{display:block}
+.error.limit{display:none;gap:12px;align-items:flex-start;margin-top:16px;padding:16px 18px;border:2.5px solid var(--bad);
+  background:var(--bad-soft);color:var(--ink);font-size:1rem;box-shadow:0 0 0 4px var(--bad-soft)}
+.error.limit.show{display:flex;animation:alert-shake .35s ease-in-out}
+.error.limit svg{flex:none;margin-top:2px;color:var(--bad)}
+.error.limit strong{display:block;color:var(--bad);font-size:1.08rem;font-weight:900;margin-bottom:3px}
+@keyframes alert-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
 
 /* example table */
 .example{margin-top:18px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -216,7 +224,7 @@ footer{margin-top:30px;color:var(--muted);font-size:.92rem;line-height:1.6}
 
       <div class="drop" id="dropZone">
         <h3>Upload your CSV</h3>
-        <p>Drag and drop a <span class="mono">.csv</span> file here, or choose one. Three columns are enough: order number, step, time. Up to 1&nbsp;MB / 100 lines only.</p>
+        <p>Drag and drop a <span class="mono">.csv</span> file here, or choose one. Three columns are enough: order number, step, time. <strong>Limit: 1&nbsp;MB / 100 lines only</strong> — a bigger file will not be processed.</p>
         <button type="button" class="btn" id="chooseBtn">Choose CSV file</button>
         <input class="sr" type="file" id="fileInput" aria-label="Choose CSV file to upload" accept=".csv,text/csv,text/plain">
       </div>
@@ -228,7 +236,7 @@ footer{margin-top:30px;color:var(--muted);font-size:.92rem;line-height:1.6}
     </div>
 
     <div class="fileline" id="fileLine" role="status"></div>
-    <div class="error" id="errorBox" role="alert"></div>
+    <div class="error" id="errorBox" role="alert" aria-live="assertive" tabindex="-1"></div>
 
     <div class="example" aria-label="Example CSV format">
       <table>
@@ -568,8 +576,30 @@ if(typeof document!=="undefined"){
   }
   function showError(msg){
     var b=$("errorBox");
+    b.classList.remove("limit");
+    $("dropZone").classList.remove("rejected");
     if(msg){b.textContent=msg;b.classList.add("show");}
     else{b.textContent="";b.classList.remove("show");}
+  }
+
+  /* Over the 1 MB / 100-line limit: highlight the alert and do not run.
+     Any earlier report is cleared so nothing looks analysed. */
+  function rejectUpload(title,detail){
+    state.mode=null; state.rows=null; state.headers=null;
+    state.events=null; state.result=null; state.fileName=""; state.skipped=0;
+    $("report").classList.remove("show");
+    $("mapping").classList.remove("show");
+    $("fileLine").classList.remove("show");
+    $("dropZone").classList.add("rejected");
+    var b=$("errorBox");
+    b.innerHTML=
+      '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>'+
+      "<div><strong>"+esc(title)+"</strong>"+esc(detail)+"</div>";
+    b.classList.remove("show");
+    void b.offsetWidth; /* restart the shake on a repeat rejection */
+    b.classList.add("limit","show");
+    b.scrollIntoView({block:"center"});
+    b.focus({preventScroll:true});
   }
 
   function eventsFromRows(){
@@ -600,13 +630,16 @@ if(typeof document!=="undefined"){
 
   function loadCSV(text,name){
     showError("");
+    var lines=text.split(/\r\n|\r|\n/);
+    if(lines.length&&lines[lines.length-1]==="")lines.pop(); /* trailing newline is not a line */
+    if(lines.length>100){
+      rejectUpload("Too many lines — file not processed",
+        "“"+name+"” has "+fmtNum(lines.length)+" lines. The limit for this mini report is 100 lines in total (heading plus up to 99 records), so nothing was analysed. Trim the file to 100 lines and upload it again — the full record belongs in a DR9 one-process study.");
+      return;
+    }
     var rows=parseCSV(text);
     if(rows.length<3){
       showError("That file has too few rows to read. It needs a heading row plus at least two records — one order reaching two steps.");
-      return;
-    }
-    if(rows.length>100){
-      showError("That file has more than 100 lines. For this mini report, keep the heading plus up to 99 records — 100 lines in total.");
       return;
     }
     state.rows=rows; state.headers=rows[0]; state.fileName=name; state.mode="upload";
@@ -628,7 +661,8 @@ if(typeof document!=="undefined"){
   function handleFile(file){
     if(!file)return;
     if(file.size>1*1024*1024){
-      showError("That file is over 1 MB. For this mini report, upload a CSV of up to 1 MB and 100 lines only.");
+      rejectUpload("File too large — not processed",
+        "“"+file.name+"” is "+(file.size/(1024*1024)).toFixed(2)+" MB. The limit for this mini report is 1 MB / 100 lines only, so nothing was analysed. Trim the file to 100 lines and upload it again — the full record belongs in a DR9 one-process study.");
       return;
     }
     var reader=new FileReader();
