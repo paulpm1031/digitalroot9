@@ -152,6 +152,9 @@ h1 .hl{box-shadow:inset 0 -.38em 0 var(--amber-soft)}
 .rules strong{color:var(--ink)}
 footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.92rem;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 </style>
+<!-- Private usage counts (GoatCounter): event names only; no file content, figures, or personal data. -->
+<script>window.dr9Count=function(name){var n=0;(function go(){if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:name,title:name,event:true});}else if(n++<40){setTimeout(go,250);}})();};window.dr9Count('waste_receipt_page_view');</script>
+<script data-goatcounter="https://digitalroot9-consulting.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <main class="wrap">
@@ -265,7 +268,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:v
 
   <footer>
     <span><a href="https://digitalroot9.com/">DigitalRoot9</a> — process improvement, measured first.</span>
-    <span>One process. Where time and money wait. Fix one thing first.</span>
+    <span>One process. Where time and money wait. Fix one thing first. Anonymous usage counts only — your figures are not sent or stored.</span>
   </footer>
 </main>
 
@@ -276,6 +279,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:v
   var nameEl=$("f-name"), timesEl=$("f-times"), minsEl=$("f-mins"),
       peopleEl=$("f-people"), rateEl=$("f-rate"), weeksEl=$("f-weeks");
   var isExample=false;
+  var calcCounted=false;
 
   // decorative barcode
   var bc=$("barcode"), widths=[3,1,2,1,1,4,1,2,3,1,1,2,1,4,2,1,3,1,2,1,1,3];
@@ -336,6 +340,8 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:v
     }else{
       f.textContent="Fill the boxes — the maths shows here.";
     }
+    if(c.moneyWeek!==null&&!isExample){ if(!calcCounted){calcCounted=true;dr9Count('waste_receipt_calculate');} }
+    else calcCounted=false;
     return c;
   }
 
@@ -433,6 +439,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:v
   }
 
   $("btn-copy-receipt").addEventListener("click",function(){
+    dr9Count('waste_receipt_copy_receipt');
     copyText(receiptText(calc()),"Receipt copied — paste it anywhere, or forward it to your boss.");
   });
   $("btn-copy-post").addEventListener("click",function(){

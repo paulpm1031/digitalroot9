@@ -205,6 +205,9 @@ details code{font-family:"IBM Plex Mono",monospace;background:var(--panel);borde
 footer{margin-top:30px;color:var(--muted);font-size:.92rem;line-height:1.6}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
+<!-- Private usage counts (GoatCounter): event names only; no file content, figures, or personal data. -->
+<script>window.dr9Count=function(name){var n=0;(function go(){if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:name,title:name,event:true});}else if(n++<40){setTimeout(go,250);}})();};window.dr9Count('mini_xray_page_view');</script>
+<script data-goatcounter="https://digitalroot9-consulting.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <main class="wrap">
@@ -352,7 +355,7 @@ footer{margin-top:30px;color:var(--muted);font-size:.92rem;line-height:1.6}
     </div>
   </section>
 
-  <footer>DR9 — process improvement, measured first. This mini report is illustrative: figures come only from the file and numbers on this page, and a shown cost is an estimate of time lost, not a promised saving. Fixing a gap is a separate, scoped job.</footer>
+  <footer>DR9 — process improvement, measured first. This mini report is illustrative: figures come only from the file and numbers on this page, and a shown cost is an estimate of time lost, not a promised saving. Fixing a gap is a separate, scoped job. Anonymous usage counts only — no file content is sent or stored.</footer>
 </main>
 
 <script>
@@ -589,6 +592,7 @@ if(typeof document!=="undefined"){
   /* Over the 1 MB / 100-line limit: highlight the alert and do not run.
      Any earlier report is cleared so nothing looks analysed. */
   function rejectUpload(title,detail){
+    dr9Count('mini_xray_upload_rejected');
     state.mode=null; state.rows=null; state.headers=null;
     state.events=null; state.result=null; state.fileName=""; state.skipped=0;
     $("report").classList.remove("show");
@@ -658,6 +662,7 @@ if(typeof document!=="undefined"){
     fl.innerHTML="Reading <b>"+esc(name)+"</b> in this browser only — "+fmtNum(state.events.length)+" records used"+
       (state.skipped?(", "+fmtNum(state.skipped)+" row(s) skipped because order, step or time was missing or unreadable"):"")+".";
     fl.classList.add("show");
+    dr9Count('mini_xray_upload_success');
     render();
     $("report").scrollIntoView({block:"start"});
   }
@@ -779,11 +784,14 @@ if(typeof document!=="undefined"){
       "<p><strong>Work went back</strong> = an order reaches a step it had already passed earlier. Same step recorded twice in a row does not count.</p>"+
       "<p>Weekends, holidays and working hours are not removed in this mini report, so waiting over a weekend counts in full. A full study agrees the working calendar with you first.</p>";
 
+    var wasShown=$("report").classList.contains("show");
     $("report").classList.add("show");
+    if(!wasShown)dr9Count('mini_xray_report_shown');
   }
 
   /* events */
   $("sampleBtn").addEventListener("click",function(){
+    dr9Count('mini_xray_sample_run');
     showError("");
     state.mode="sample"; state.rows=null; state.skipped=0;
     state.events=sampleEvents();
