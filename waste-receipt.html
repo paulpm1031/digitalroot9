@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Waste Receipt Calculator — DR9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9edf1; --panel:#ffffff; --ink:#141a21; --muted:#5b6672; --line:#d3dae1;
+  --accent:#b42318; --accent-soft:#fdecea; --teal:#0e6b5c; --teal-soft:#e2f2ee;
+  --amber:#9a6206; --amber-soft:#fdf0d5; --chip:#f1f4f7; --input:#fbfcfd;
+  --paper:#fffdf6; --paper-ink:#1c1a15; --shadow:0 18px 44px rgba(20,26,33,.16);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1318; --panel:#171d24; --ink:#eef2f6; --muted:#9aa7b4; --line:#2b3540;
+    --accent:#ff7a6b; --accent-soft:#3a1d1a; --teal:#4cc9b0; --teal-soft:#12312b;
+    --amber:#f2c14e; --amber-soft:#362a10; --chip:#1f2831; --input:#11171e;
+    --paper:#fffdf6; --paper-ink:#1c1a15; --shadow:0 18px 44px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,textarea,select{font:inherit}
+button{min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 18px 64px}
+a{color:var(--teal)}
+
+/* ---------- intro ---------- */
+.intro{max-width:760px;margin:14px 0 26px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+h1{font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.04;font-weight:900;letter-spacing:-.02em;margin:0 0 12px}
+h1 .hl{box-shadow:inset 0 -.38em 0 var(--amber-soft)}
+.lede{font-size:1.08rem;color:var(--muted);margin:0;max-width:62ch}
+.lede strong{color:var(--ink)}
+
+/* ---------- calculator ---------- */
+.calc{display:grid;grid-template-columns:1fr 400px;gap:28px;align-items:start}
+@media(max-width:880px){.calc{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.panel h2,.section h2{font-size:1.35rem;font-weight:800;letter-spacing:-.01em;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:.96rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chip{border:1.5px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:600;font-size:.92rem;min-height:44px}
+.chip:hover{border-color:var(--teal)}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme: dark){.chip[aria-pressed="true"]{color:#06231d}}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;margin-bottom:6px}
+.field .hint{font-weight:500;color:var(--muted);font-size:.88rem}
+.field input{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:12px;background:var(--input);color:var(--ink);padding:10px 14px;font-size:1.1rem;font-weight:600}
+.field input::placeholder{color:var(--muted);font-weight:500}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);padding:11px 18px;font-weight:700}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme: dark){.btn.teal{color:#06231d}}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:.88rem;color:var(--muted);margin:14px 0 0}
+.status{font-size:.92rem;font-weight:700;color:var(--teal);min-height:1.4em;margin:12px 0 0}
+
+/* ---------- receipt ---------- */
+.receipt-col{position:sticky;top:18px}
+@media(max-width:880px){.receipt-col{position:static}}
+.receipt{background:var(--paper);color:var(--paper-ink);font-family:"IBM Plex Mono",monospace;box-shadow:var(--shadow);padding:26px 24px 20px;position:relative;max-width:400px;margin:0 auto;width:100%}
+.receipt::before,.receipt::after{content:"";position:absolute;left:0;right:0;height:10px;background:
+  linear-gradient(-45deg,transparent 7px,var(--paper) 0) 0 0/14px 14px repeat-x,
+  linear-gradient(45deg,transparent 7px,var(--paper) 0) 7px 0/14px 14px repeat-x}
+.receipt::before{top:-9px;transform:rotate(180deg)}
+.receipt::after{bottom:-9px}
+.r-head{text-align:center;border-bottom:2px dashed #b9b2a0;padding-bottom:14px;margin-bottom:14px}
+.r-brand{font-weight:700;letter-spacing:.22em;font-size:.8rem}
+.r-title{font-size:1.5rem;font-weight:700;letter-spacing:.06em;margin:4px 0 2px}
+.r-what{font-size:1.02rem;font-weight:600;overflow-wrap:anywhere}
+.r-stamp{display:inline-block;margin-top:10px;border:2.5px solid var(--accent);color:var(--accent);font-weight:700;letter-spacing:.14em;font-size:.72rem;padding:3px 10px;border-radius:4px;transform:rotate(-3deg)}
+.r-stamp[hidden]{display:none}
+.r-row{display:flex;justify-content:space-between;gap:16px;padding:5px 0;font-size:.95rem}
+.r-row .v{font-weight:700;text-align:right;white-space:nowrap}
+.r-row .v.missing{color:#9a8f74;font-weight:500}
+.r-sep{border-top:2px dashed #b9b2a0;margin:12px 0}
+.r-total{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.r-total .lab{font-weight:700;letter-spacing:.08em}
+.r-total .amt{font-size:1.85rem;font-weight:700;white-space:nowrap}
+.r-big{font-size:1.06rem}
+.r-formula{font-size:.8rem;color:#6d6552;text-align:center;margin:12px 0 0;overflow-wrap:anywhere}
+.r-punch{text-align:center;font-weight:700;font-size:1.02rem;margin:14px 0 4px}
+.r-foot{text-align:center;font-size:.76rem;color:#6d6552;margin:8px 0 0}
+.barcode{display:flex;gap:2px;justify-content:center;align-items:stretch;height:38px;margin:16px auto 4px;max-width:220px}
+.barcode i{background:var(--paper-ink);display:block}
+.receipt-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.receipt-actions .btn{background:var(--panel)}
+.receipt-actions .btn.teal{background:var(--teal);color:#fff}
+@media (prefers-color-scheme: dark){.receipt-actions .btn.teal{color:#06231d}}
+
+/* ---------- sections ---------- */
+.section{margin-top:52px}
+.section .sub{max-width:70ch}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.step .n{font-family:"IBM Plex Mono",monospace;font-weight:700;color:var(--accent);font-size:.85rem;letter-spacing:.12em}
+.step h3{margin:6px 0 6px;font-size:1.05rem}
+.step p{margin:0;color:var(--muted);font-size:.95rem}
+
+.rhythm{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.rhythm div{background:var(--teal-soft);border-radius:12px;padding:10px 16px;font-weight:700;font-size:.95rem}
+.rhythm span{font-family:"IBM Plex Mono",monospace;color:var(--teal);margin-right:8px}
+
+.weeks{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.weeks{grid-template-columns:1fr}}
+.week{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.week .wk{font-family:"IBM Plex Mono",monospace;font-weight:700;letter-spacing:.12em;font-size:.8rem;color:var(--accent);text-transform:uppercase}
+.week h3{margin:6px 0 14px;font-size:1.15rem}
+.week dl{margin:0;display:grid;gap:12px}
+.week dt{font-weight:800;font-size:.86rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.week dd{margin:2px 0 0}
+.week dd .q{color:var(--muted);font-style:italic}
+
+.score{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;overflow:hidden}
+.score-grid{display:grid;grid-template-columns:110px repeat(4,1fr);gap:10px;align-items:center}
+.score-grid .h{font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:center}
+.score-grid .wk-lab{font-weight:800}
+.score-grid input{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:10px;background:var(--input);color:var(--ink);padding:8px;text-align:center;font-size:1.05rem;font-weight:700}
+.score-grid .tot{font-family:"IBM Plex Mono",monospace;font-weight:700;text-align:center;font-size:1.1rem}
+@media(max-width:640px){
+  .score-grid{grid-template-columns:64px repeat(4,1fr);gap:6px}
+  .score-grid .h{font-size:.66rem}
+  .score-grid input{padding:6px 2px}
+}
+.verdict{background:var(--amber-soft);border-radius:12px;padding:14px 16px;font-weight:700;margin:18px 0 0}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;margin:0;padding:0;list-style:none}
+@media(max-width:700px){.rules{grid-template-columns:1fr}}
+.rules li{padding-left:26px;position:relative;color:var(--muted)}
+.rules li::before{content:"—";position:absolute;left:0;color:var(--accent);font-weight:800}
+.rules strong{color:var(--ink)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.92rem;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="intro">
+    <p class="kicker">DR9 · Waste Receipt</p>
+    <h1>What did that delay <span class="hl">cost you?</span></h1>
+    <p class="lede">Fill the boxes. Get a receipt in ringgit — the kind you can forward to your boss. <strong>Your numbers only.</strong> Times, minutes and RM rate start blank — no hidden rate, no made-up total. Two figures are shown openly (1 person, 52 weeks); change them if yours differ.</p>
+  </header>
+
+  <div class="calc">
+    <!-- inputs -->
+    <section class="panel" aria-labelledby="calc-h">
+      <h2 id="calc-h">1 · Your numbers</h2>
+      <p class="sub">Pick the waste, or name your own. Then the numbers from your own week.</p>
+
+      <div class="chips" id="chips" role="group" aria-label="Common wastes">
+        <button type="button" class="chip" data-name="Just following up">Just following up</button>
+        <button type="button" class="chip" data-name="Waiting for approval">Waiting for approval</button>
+        <button type="button" class="chip" data-name="Retyping the same information">Retyping the same information</button>
+        <button type="button" class="chip" data-name="Work that goes back — redo">Work that goes back</button>
+        <button type="button" class="chip" data-name="Searching for the record">Searching for the record</button>
+        <button type="button" class="chip" data-name="Chasing late payment">Chasing late payment</button>
+      </div>
+
+      <div class="field">
+        <label for="f-name">Name it, in plain words</label>
+        <input id="f-name" type="text" maxlength="60" placeholder="e.g. Just following up" autocomplete="off">
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="f-times">How many times a week?</label>
+          <input id="f-times" type="number" inputmode="decimal" min="0" step="any" placeholder="—">
+        </div>
+        <div class="field">
+          <label for="f-mins">Minutes each time?</label>
+          <input id="f-mins" type="number" inputmode="decimal" min="0" step="any" placeholder="—">
+        </div>
+        <div class="field">
+          <label for="f-people">People tied up each time?</label>
+          <input id="f-people" type="number" inputmode="decimal" min="0" step="any" value="1">
+        </div>
+        <div class="field">
+          <label for="f-rate">Cost per staff hour (RM) <span class="hint">— your figure, salary + overheads</span></label>
+          <input id="f-rate" type="number" inputmode="decimal" min="0" step="any" placeholder="—">
+        </div>
+      </div>
+
+      <div class="field" style="max-width:220px">
+        <label for="f-weeks">Weeks a year <span class="hint">(shown on the receipt)</span></label>
+        <input id="f-weeks" type="number" inputmode="decimal" min="0" max="52" step="any" value="52">
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn" id="btn-example">See the example</button>
+        <button type="button" class="btn" id="btn-clear">Clear all</button>
+      </div>
+      <p class="note">Example = 20 chases a week × 15 minutes × RM40 an hour. It is labelled EXAMPLE on the receipt until you change a number. A saving is a projection, not a promise.</p>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- receipt -->
+    <section class="receipt-col" aria-labelledby="receipt-h">
+      <h2 id="receipt-h" style="position:absolute;left:-9999px">Your receipt</h2>
+      <div class="receipt" id="receipt">
+        <div class="r-head">
+          <div class="r-brand">DR9</div>
+          <div class="r-title">WASTE RECEIPT</div>
+          <div class="r-what" id="r-what">“Your delay here”</div>
+          <span class="r-stamp" id="r-stamp" hidden>EXAMPLE FIGURES</span>
+        </div>
+        <div class="r-row"><span>Times a week</span><span class="v missing" id="r-times">not set</span></div>
+        <div class="r-row"><span>Minutes each time</span><span class="v missing" id="r-mins">not set</span></div>
+        <div class="r-row"><span>People each time</span><span class="v" id="r-people">1</span></div>
+        <div class="r-row"><span>Time a week</span><span class="v missing" id="r-hours">—</span></div>
+        <div class="r-row"><span>Cost per staff hour</span><span class="v missing" id="r-rate">not set</span></div>
+        <div class="r-sep"></div>
+        <div class="r-total"><span class="lab">TOTAL A WEEK</span><span class="amt" id="r-week">RM —</span></div>
+        <div class="r-sep"></div>
+        <div class="r-row r-big"><span>A month (approx.)</span><span class="v missing" id="r-month">RM —</span></div>
+        <div class="r-row r-big"><span>A year (<span id="r-weeks">52</span> weeks)</span><span class="v missing" id="r-year">RM —</span></div>
+        <div class="r-row"><span>Time a year</span><span class="v missing" id="r-year-hours">—</span></div>
+        <p class="r-formula" id="r-formula">Fill the boxes — the maths shows here.</p>
+        <p class="r-punch">You paid this. What did you get?</p>
+        <div class="barcode" aria-hidden="true" id="barcode"></div>
+        <p class="r-foot">Your numbers, your estimate.<br>Measured first. Then fix one thing.</p>
+      </div>
+      <div class="receipt-actions">
+        <button type="button" class="btn teal" id="btn-copy-receipt">Copy receipt</button>
+        <button type="button" class="btn" id="btn-copy-post">Copy post draft</button>
+        <button type="button" class="btn" id="btn-download">Download .txt</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- how to use -->
+  <section class="section" aria-labelledby="use-h">
+    <h2 id="use-h">2 · How it earns profile visits</h2>
+    <p class="sub">A poll asks for an opinion. A receipt gives each reader a result about their own work — and a money figure is easy to forward to the boss, who is often the one who can hire you.</p>
+    <div class="steps">
+      <div class="step"><div class="n">STEP 1</div><h3>Post the receipt</h3><p>One delay, example figures labelled, formula shown. End with the question: “You paid this. What did you get?”</p></div>
+      <div class="step"><div class="n">STEP 2</div><h3>Pin the calculator</h3><p>Put this page in your LinkedIn Featured section. The post says: “Calculate yours — link in my Featured section.”</p></div>
+      <div class="step"><div class="n">STEP 3</div><h3>Reply, then feature</h3><p>Reply to every comment with a real example. Feature the best practical answer next post, tagged, with their permission.</p></div>
+    </div>
+  </section>
+
+  <!-- 4 week test -->
+  <section class="section" aria-labelledby="test-h">
+    <h2 id="test-h">3 · The 4-week test</h2>
+    <p class="sub">Two posts a week — one Receipt, one Process Autopsy. That is the whole load. Cap each post at about 45 minutes to prepare; if it takes longer, simplify the topic, not your week.</p>
+
+    <div class="rhythm">
+      <div><span>TUE</span>Waste Receipt</div>
+      <div><span>THU</span>Process Autopsy</div>
+      <div><span>FRI</span>Feature best answer + reply to all</div>
+      <div><span>DAILY</span>15 min replies</div>
+    </div>
+
+    <div class="weeks">
+      <article class="week">
+        <div class="wk">Week 1 · Waiting</div>
+        <h3>“Just following up”</h3>
+        <dl>
+          <div><dt>Receipt (Tue)</dt><dd>Chasing people for updates. Example: 20 a week × 15 min × RM40 = RM200 a week, about RM10,400 a year. <span class="q">“How many times did your team chase this week?”</span></dd></div>
+          <div><dt>Autopsy (Thu)</dt><dd>An order stuck 3 weeks between departments. Cause of death: nobody owned the handover. Cure: one owner, one visible queue. Label it an example — no invented client.</dd></div>
+          <div><dt>Watch</dt><dd>Profile views and Featured-section clicks. This week sets your baseline.</dd></div>
+        </dl>
+      </article>
+
+      <article class="week">
+        <div class="wk">Week 2 · Scattered record</div>
+        <h3>Retyping the same information</h3>
+        <dl>
+          <div><dt>Receipt (Tue)</dt><dd>Same order typed into WhatsApp, then Excel, then the system. Count the retypes, minutes each, RM an hour. <span class="q">“How many times is one order typed in your place?”</span></dd></div>
+          <div><dt>Autopsy (Thu)</dt><dd>An invoice paid late because the pack was incomplete — delivery note in one place, proof in another. Cause of death: scattered record. Cure: one checklist before the invoice goes out.</dd></div>
+          <div><dt>Watch</dt><dd>Comments with a real example from their own operation. Those commenters are your warm list.</dd></div>
+        </dl>
+      </article>
+
+      <article class="week">
+        <div class="wk">Week 3 · Work goes back</div>
+        <h3>Redo because information was missing</h3>
+        <dl>
+          <div><dt>Receipt (Tue)</dt><dd>Work sent back for missing details. Times a week × minutes to redo × people × RM an hour. <span class="q">“What goes back most often — and why?”</span></dd></div>
+          <div><dt>Autopsy (Thu)</dt><dd>A delivery promise missed while material waited, unseen, in a queue. Cause of death: waiting was invisible until it was late. Cure: measure waiting where it happens.</dd></div>
+          <div><dt>Watch</dt><dd>Connection requests from decision makers — owners, ops and plant heads — not total connections.</dd></div>
+        </dl>
+      </article>
+
+      <article class="week">
+        <div class="wk">Week 4 · Cash waiting</div>
+        <h3>Approval and payment queues</h3>
+        <dl>
+          <div><dt>Receipt (Tue)</dt><dd>Chasing approvals or late payment. Use whichever drew more real examples in Weeks 1–3 — follow the evidence, not the plan. <span class="q">“Where does money wait longest for you?”</span></dd></div>
+          <div><dt>Autopsy (Thu)</dt><dd>A reader's own case, anonymous, with written permission — or repeat the best-performing Autopsy topic with a fresh example. Never present a sample as a client.</dd></div>
+          <div><dt>Watch</dt><dd>Direct messages. Then decide with the scorecard below.</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <!-- scorecard -->
+  <section class="section" aria-labelledby="score-h">
+    <h2 id="score-h">4 · Scorecard — keep what brings messages</h2>
+    <p class="sub">Fill it in each Friday. It lives in this tab only, so copy it into your notes before closing. Likes do not count.</p>
+    <div class="score">
+      <div class="score-grid" id="score-grid">
+        <div></div>
+        <div class="h">Receipt<br>DMs</div>
+        <div class="h">Autopsy<br>DMs</div>
+        <div class="h">Decision-maker<br>connections</div>
+        <div class="h">Profile<br>views</div>
+      </div>
+      <p class="verdict" id="verdict">No verdict yet. Enter the week's numbers — the format that brings direct messages wins, not the one with more likes.</p>
+      <div class="actions">
+        <button type="button" class="btn primary" id="btn-copy-score">Copy scorecard</button>
+      </div>
+      <p class="status" id="score-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- rules -->
+  <section class="section" aria-labelledby="rules-h">
+    <h2 id="rules-h">Rules that keep it honest</h2>
+    <ul class="rules">
+      <li><strong>Label example figures</strong> and show the formula on every receipt.</li>
+      <li><strong>Blank stays blank.</strong> No hidden rate, and no total until the reader enters their own times, minutes and RM rate. Shown figures (1 person, 52 weeks) are visible and changeable.</li>
+      <li><strong>No promised saving.</strong> A receipt shows what waiting costs; fixing it is a separate, scoped job.</li>
+      <li><strong>Reader pulse, not an index.</strong> If you share vote results, show the number of votes.</li>
+      <li><strong>No invented client.</strong> Autopsies are labelled examples, or a reader's case with permission.</li>
+      <li><strong>Check before claiming unique.</strong> Search LinkedIn first; the edge is the receipt + featured-answer loop, not the poll.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>DR9 — process improvement, measured first.</span>
+    <span>One process. Where time and money wait. Fix one thing first.</span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var nameEl=$("f-name"), timesEl=$("f-times"), minsEl=$("f-mins"),
+      peopleEl=$("f-people"), rateEl=$("f-rate"), weeksEl=$("f-weeks");
+  var isExample=false;
+
+  // decorative barcode
+  var bc=$("barcode"), widths=[3,1,2,1,1,4,1,2,3,1,1,2,1,4,2,1,3,1,2,1,1,3];
+  widths.forEach(function(w){ var i=document.createElement("i"); i.style.width=w+"px"; bc.appendChild(i); });
+
+  function num(el){
+    if(el.value.trim()==="") return null;
+    var v=parseFloat(el.value);
+    return (isFinite(v)&&v>=0)?v:null;
+  }
+  function fmt(n,dec){
+    return n.toLocaleString("en-MY",{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0});
+  }
+  function rm(n){ return "RM"+fmt(Math.round(n)); }
+  function trim(n){ return fmt(n, (Math.round(n*10)%10===0)?0:1); }
+
+  function calc(){
+    var times=num(timesEl), mins=num(minsEl), people=num(peopleEl),
+        rate=num(rateEl), weeks=num(weeksEl);
+    var name=nameEl.value.trim();
+    var hoursWeek=(times!==null&&mins!==null&&people!==null)?times*mins*people/60:null;
+    var moneyWeek=(hoursWeek!==null&&rate!==null)?hoursWeek*rate:null;
+    return {name:name,times:times,mins:mins,people:people,rate:rate,weeks:weeks,
+            hoursWeek:hoursWeek,moneyWeek:moneyWeek,
+            moneyMonth:moneyWeek!==null?moneyWeek*52/12:null,
+            moneyYear:(moneyWeek!==null&&weeks!==null)?moneyWeek*weeks:null,
+            hoursYear:(hoursWeek!==null&&weeks!==null)?hoursWeek*weeks:null};
+  }
+
+  function setRow(id,text,missing){
+    var el=$(id); el.textContent=text;
+    if(el.classList) el.classList.toggle("missing",!!missing);
+  }
+
+  function render(){
+    var c=calc();
+    $("r-what").textContent="\u201C"+(c.name||"Your delay here")+"\u201D";
+    $("r-stamp").hidden=!isExample;
+    setRow("r-times", c.times===null?"not set":trim(c.times)+"×", c.times===null);
+    setRow("r-mins", c.mins===null?"not set":trim(c.mins)+" min", c.mins===null);
+    setRow("r-people", c.people===null?"not set":trim(c.people), c.people===null);
+    setRow("r-hours", c.hoursWeek===null?"—":trim(c.hoursWeek)+" hrs", c.hoursWeek===null);
+    setRow("r-rate", c.rate===null?"not set":"RM"+trim(c.rate)+"/hr", c.rate===null);
+    $("r-week").textContent=c.moneyWeek===null?"RM —":rm(c.moneyWeek);
+    setRow("r-month", c.moneyMonth===null?"RM —":rm(c.moneyMonth), c.moneyMonth===null);
+    $("r-weeks").textContent=c.weeks===null?"—":trim(c.weeks);
+    setRow("r-year", c.moneyYear===null?"RM —":rm(c.moneyYear), c.moneyYear===null);
+    setRow("r-year-hours", c.hoursYear===null?"—":
+      trim(c.hoursYear)+" hrs ("+trim(c.hoursYear/8)+" × 8-hr days)", c.hoursYear===null);
+
+    var f=$("r-formula");
+    if(c.moneyWeek!==null){
+      f.textContent=trim(c.times)+" × "+trim(c.mins)+" min × "+trim(c.people)+
+        (c.people===1?" person":" people")+" × RM"+trim(c.rate)+"/hr = "+rm(c.moneyWeek)+" a week";
+    }else if(c.hoursWeek!==null){
+      f.textContent=trim(c.times)+" × "+trim(c.mins)+" min × "+trim(c.people)+
+        " = "+trim(c.hoursWeek)+" hrs a week. Add RM per hour for the money.";
+    }else{
+      f.textContent="Fill the boxes — the maths shows here.";
+    }
+    return c;
+  }
+
+  function userEdited(){ if(isExample){ isExample=false; } render(); }
+  [nameEl,timesEl,minsEl,peopleEl,rateEl,weeksEl].forEach(function(el){
+    el.addEventListener("input",userEdited);
+  });
+
+  // chips
+  var chips=document.querySelectorAll(".chip");
+  chips.forEach(function(chip){
+    chip.setAttribute("aria-pressed","false");
+    chip.addEventListener("click",function(){
+      chips.forEach(function(c){c.setAttribute("aria-pressed","false");});
+      chip.setAttribute("aria-pressed","true");
+      nameEl.value=chip.getAttribute("data-name");
+      userEdited();
+      if(timesEl.value.trim()==="") timesEl.focus();
+    });
+  });
+
+  $("btn-example").addEventListener("click",function(){
+    nameEl.value="Just following up";
+    timesEl.value="20"; minsEl.value="15"; peopleEl.value="1";
+    rateEl.value="40"; weeksEl.value="52";
+    isExample=true; render();
+    setStatus("Example loaded — change any number and it becomes yours.");
+  });
+  $("btn-clear").addEventListener("click",function(){
+    nameEl.value=""; timesEl.value=""; minsEl.value="";
+    peopleEl.value="1"; rateEl.value=""; weeksEl.value="52";
+    isExample=false;
+    chips.forEach(function(c){c.setAttribute("aria-pressed","false");});
+    render(); setStatus("Cleared. Blank stays blank.");
+    nameEl.focus();
+  });
+
+  function setStatus(msg){ $("status").textContent=msg; }
+
+  function receiptText(c){
+    var lines=[];
+    lines.push("DR9 — WASTE RECEIPT"+(isExample?" (EXAMPLE FIGURES)":""));
+    lines.push("\u201C"+(c.name||"Your delay here")+"\u201D");
+    lines.push("------------------------------");
+    lines.push("Times a week:        "+(c.times===null?"not set":trim(c.times)));
+    lines.push("Minutes each time:   "+(c.mins===null?"not set":trim(c.mins)));
+    lines.push("People each time:    "+(c.people===null?"not set":trim(c.people)));
+    lines.push("Time a week:         "+(c.hoursWeek===null?"—":trim(c.hoursWeek)+" hrs"));
+    lines.push("Cost per staff hour: "+(c.rate===null?"not set":"RM"+trim(c.rate)));
+    lines.push("------------------------------");
+    lines.push("TOTAL A WEEK:        "+(c.moneyWeek===null?"RM —":rm(c.moneyWeek)));
+    lines.push("A month (approx.):   "+(c.moneyMonth===null?"RM —":rm(c.moneyMonth)));
+    lines.push("A year ("+(c.weeks===null?"—":trim(c.weeks))+" weeks):  "+(c.moneyYear===null?"RM —":rm(c.moneyYear)));
+    lines.push("Time a year:         "+(c.hoursYear===null?"—":trim(c.hoursYear)+" hrs ("+trim(c.hoursYear/8)+" x 8-hr days)"));
+    if(c.moneyWeek!==null){
+      lines.push("");
+      lines.push(trim(c.times)+" x "+trim(c.mins)+" min x "+trim(c.people)+
+        (c.people===1?" person":" people")+" x RM"+trim(c.rate)+"/hr = "+rm(c.moneyWeek)+" a week");
+    }
+    lines.push("");
+    lines.push("You paid this. What did you get?");
+    lines.push("Your numbers, your estimate. Measured first. Then fix one thing. — DR9");
+    return lines.join("\n");
+  }
+
+  function postText(c){
+    var lines=[];
+    lines.push("RECEIPT: \u201C"+(c.name||"Just following up")+"\u201D"+(isExample?" (example figures)":""));
+    lines.push("");
+    lines.push(trim(c.times)+" times a week");
+    lines.push("x "+trim(c.mins)+" minutes each"+(c.people&&c.people!==1?" x "+trim(c.people)+" people":""));
+    lines.push("x RM"+trim(c.rate)+" per staff hour");
+    lines.push("Total: "+rm(c.moneyWeek)+" a week, about "+rm(c.moneyYear)+" a year.");
+    lines.push("");
+    lines.push("You paid this. What did you get?");
+    lines.push("");
+    lines.push("Calculate yours — link in my Featured section.");
+    lines.push("Comment your number. Best practical answer featured in my next post.");
+    return lines.join("\n");
+  }
+
+  function copyText(text,okMsg){
+    function done(){ setStatus(okMsg); }
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(e){ setStatus("Copy failed — select the receipt text manually."); }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,fallback);
+    }else fallback();
+  }
+
+  $("btn-copy-receipt").addEventListener("click",function(){
+    copyText(receiptText(calc()),"Receipt copied — paste it anywhere, or forward it to your boss.");
+  });
+  $("btn-copy-post").addEventListener("click",function(){
+    var c=calc();
+    if(c.moneyWeek===null||c.moneyYear===null){
+      setStatus("Fill times, minutes, people, RM per hour and weeks first — the post needs a real total.");
+      return;
+    }
+    copyText(postText(c),"Post draft copied. Check the figures before posting.");
+  });
+  $("btn-download").addEventListener("click",function(){
+    var blob=new Blob([receiptText(calc())],{type:"text/plain;charset=utf-8"});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a");
+    a.href=url; a.download="waste-receipt.txt";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(url);},1000);
+    setStatus("Receipt downloaded as waste-receipt.txt");
+  });
+
+  /* ---------- scorecard ---------- */
+  var grid=$("score-grid"), scoreInputs={};
+  var cols=["receipt","autopsy","connections","views"];
+  for(var w=1;w<=4;w++){
+    var lab=document.createElement("div");
+    lab.className="wk-lab"; lab.textContent="Week "+w;
+    grid.appendChild(lab);
+    cols.forEach(function(col){
+      var inp=document.createElement("input");
+      inp.type="number"; inp.inputMode="numeric"; inp.min="0"; inp.step="1";
+      inp.placeholder="—";
+      inp.setAttribute("aria-label","Week "+w+" "+col);
+      inp.dataset.week=w; inp.dataset.col=col;
+      inp.addEventListener("input",renderScore);
+      grid.appendChild(inp);
+      scoreInputs[w+"-"+col]=inp;
+    });
+  }
+  var totLab=document.createElement("div");
+  totLab.className="wk-lab"; totLab.textContent="Total";
+  grid.appendChild(totLab);
+  var totEls={};
+  cols.forEach(function(col){
+    var d=document.createElement("div");
+    d.className="tot"; d.textContent="—";
+    grid.appendChild(d); totEls[col]=d;
+  });
+
+  function scoreTotals(){
+    var t={receipt:0,autopsy:0,connections:0,views:0}, any=false;
+    cols.forEach(function(col){
+      for(var w=1;w<=4;w++){
+        var v=scoreInputs[w+"-"+col].value.trim();
+        if(v!==""){ any=true; var n=parseFloat(v); if(isFinite(n)&&n>0) t[col]+=n; }
+      }
+    });
+    t.any=any; return t;
+  }
+  function renderScore(){
+    var t=scoreTotals();
+    cols.forEach(function(col){ totEls[col].textContent=t.any?fmt(t[col]):"—"; });
+    var v=$("verdict");
+    if(!t.any){
+      v.textContent="No verdict yet. Enter the week's numbers — the format that brings direct messages wins, not the one with more likes.";
+    }else if(t.receipt===0&&t.autopsy===0){
+      v.textContent="No direct messages yet from either format. Keep testing to Week 4 — then change the topic or the question, not just the format.";
+    }else if(t.receipt>t.autopsy){
+      v.textContent="Receipt is ahead: "+fmt(t.receipt)+" DMs vs "+fmt(t.autopsy)+" for Autopsy. After Week 4, lead with Receipts and keep Autopsy as the supporting post.";
+    }else if(t.autopsy>t.receipt){
+      v.textContent="Autopsy is ahead: "+fmt(t.autopsy)+" DMs vs "+fmt(t.receipt)+" for Receipt. After Week 4, lead with Autopsies and use Receipts to open new topics.";
+    }else{
+      v.textContent="Level: "+fmt(t.receipt)+" DMs each. Keep both, and let decision-maker connections ("+fmt(t.connections)+" so far) break the tie at Week 4.";
+    }
+  }
+  $("btn-copy-score").addEventListener("click",function(){
+    var t=scoreTotals(), lines=["DR9 Waste Receipt — 4-week test scorecard",""];
+    for(var w=1;w<=4;w++){
+      var parts=cols.map(function(col){
+        var v=scoreInputs[w+"-"+col].value.trim();
+        return col+"="+(v===""?"—":v);
+      });
+      lines.push("Week "+w+": "+parts.join("  "));
+    }
+    lines.push("");
+    lines.push("Totals: Receipt DMs "+fmt(t.receipt)+" · Autopsy DMs "+fmt(t.autopsy)+
+      " · Decision-maker connections "+fmt(t.connections)+" · Profile views "+fmt(t.views));
+    lines.push($("verdict").textContent);
+    var text=lines.join("\n");
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        $("score-status").textContent="Scorecard copied — paste it into your notes.";
+      },function(){ $("score-status").textContent="Copy failed in this browser."; });
+    }else{
+      $("score-status").textContent="Copy is not available in this browser.";
+    }
+  });
+
+  render(); renderScore();
+})();
+</script>
+</body>
+</html>
