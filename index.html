@@ -84,7 +84,8 @@
     .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--dark-text); font: 700 1rem var(--font-display); }
     .brand img { width: 33px; height: 33px; object-fit: contain; }
-    .nav-links { display: flex; align-items: center; gap: 28px; color: var(--dark-muted); font-size: .95rem; }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 2.2vw, 28px); color: var(--dark-muted); font-size: .95rem; }
+    .nav-links a { white-space: nowrap; }
     .nav-links a:hover, .nav-links a:focus-visible { color: var(--dark-blue); }
 
     /* ---------- Buttons ---------- */
@@ -151,7 +152,8 @@
     .section { padding: 96px 0; }
     .bg-paper { background: var(--paper); }
     .bg-surface { background: var(--surface); }
-    .section-heading { max-width: 710px; }
+    .section-heading { max-width: 840px; }
+    .section-heading h2, .method-intro h2 { text-wrap: balance; overflow-wrap: normal; }
     .section-heading h2 { margin-top: 15px; }
     .section-heading p { max-width: 630px; margin-top: 17px; color: var(--ink-muted); font-size: 1rem; }
 
@@ -222,7 +224,7 @@
 
     /* How we work */
     .method-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: start; gap: 90px; }
-    .method-intro { max-width: 470px; position: sticky; top: 125px; }
+    .method-intro { max-width: 500px; position: sticky; top: 125px; }
     .method-intro > p { margin-top: 19px; color: var(--ink-muted); }
     .method-list { border-top: 1px solid var(--line); }
     .section-heading + .method-list { margin-top: 36px; }
@@ -304,6 +306,7 @@
 
     @media (max-width: 1040px) {
       .pillar-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
     }
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr; gap: 48px; }
@@ -357,7 +360,6 @@
         <a href="#industry40">Industry 4.0</a>
         <a href="#faq">Q&amp;A</a>
       </div>
-      <a class="button button-primary" href="https://wa.me/60123991031?text=Hello%20DigitalRoot9%2C%20I%20would%20like%20to%20book%20a%20free%2015-minute%20process%20check" target="_blank" rel="noopener">Book a free 15-minute process check</a>
     </nav>
   </header>
 
@@ -371,7 +373,6 @@
           <p class="hero-copy">In a physical process, much of the loss often sits in one step &mdash; and not always the one the team expects. We measure it from the records you already keep, in ringgit and hours, so you know what to fix, build or train on before you spend.</p>
           <p class="hero-callout"><strong>Your record is messy. That is where we start.</strong> We bring it together into one clean log, checked with you, before anything is measured. No new system is required.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="https://wa.me/60123991031?text=Hello%20DigitalRoot9%2C%20I%20would%20like%20to%20book%20a%20free%2015-minute%20process%20check" target="_blank" rel="noopener">Book a free 15-minute process check</a>
             <a class="button button-secondary" href="/mini-xray/">Try Mini Process X-Ray</a>
             <a class="button button-secondary" href="/waste-receipt/">Calculate Your Waste Receipt</a>
           </div>
@@ -465,7 +466,7 @@
           <div class="diff-item"><p><strong>Recommend first, build second.</strong> You receive ranked recommendations and one fix first. Any implementation is scoped separately &mdash; no lock-in to us or to a tool.</p></div>
           <div class="diff-item"><p><strong>Not a fit for everyone.</strong> If your work has no repeatable physical process, or leaves no record at all &mdash; not even paper &mdash; we are probably not the right help, and we will say so.</p></div>
         </div>
-        <div class="cta-block"><a class="button button-primary" href="https://wa.me/60123991031?text=Hello%20DigitalRoot9%2C%20I%20would%20like%20to%20book%20a%20free%2015-minute%20process%20check" target="_blank" rel="noopener">Book a free 15-minute process check</a></div>
+        
       </div>
     </section>
 
@@ -786,7 +787,6 @@
             <p>Yes. The measurement belongs to the SME. If a vendor or training provider also wants to use it, all three parties agree in writing what will be shared and how. We share no result with a third party without the SME&rsquo;s written permission.</p>
           </details>
         </div>
-        <div class="cta-block"><a class="button button-primary" href="https://wa.me/60123991031?text=Hello%20DigitalRoot9%2C%20I%20would%20like%20to%20book%20a%20free%2015-minute%20process%20check" target="_blank" rel="noopener">Book a free 15-minute process check</a><p class="cta-note">Unsure whether it fits? In 15 minutes, we will advise whether a diagnostic is worthwhile. If it is not a fit, please feel free to decline &mdash; there is no obligation.</p></div>
       </div>
     </section>
 
@@ -822,7 +822,7 @@
             <textarea id="challenge" name="challenge" maxlength="500" placeholder="Describe the process and what you want to find out. SME, software vendor or training provider — all are welcome."></textarea>
           </div>
           <div class="form-actions">
-            <button class="button button-primary" type="submit">Book a free 15-minute process check <span class="arrow" aria-hidden="true">↗</span></button>
+            <button class="button button-primary" type="submit">Send enquiry <span class="arrow" aria-hidden="true">↗</span></button>
             <span class="form-note">Fields marked * are required. Submitting opens WhatsApp with your enquiry ready. Review it and tap Send.</span>
           </div>
         </form>
