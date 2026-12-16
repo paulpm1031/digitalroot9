@@ -216,7 +216,7 @@ footer{margin-top:30px;color:var(--muted);font-size:.92rem;line-height:1.6}
 
       <div class="drop" id="dropZone">
         <h3>Upload your CSV</h3>
-        <p>Drag and drop a <span class="mono">.csv</span> file here, or choose one. Three columns are enough: order number, step, time. Up to 5&nbsp;MB / 50,000 rows.</p>
+        <p>Drag and drop a <span class="mono">.csv</span> file here, or choose one. Three columns are enough: order number, step, time. Up to 1&nbsp;MB / 100 lines only.</p>
         <button type="button" class="btn" id="chooseBtn">Choose CSV file</button>
         <input class="sr" type="file" id="fileInput" aria-label="Choose CSV file to upload" accept=".csv,text/csv,text/plain">
       </div>
@@ -605,8 +605,8 @@ if(typeof document!=="undefined"){
       showError("That file has too few rows to read. It needs a heading row plus at least two records — one order reaching two steps.");
       return;
     }
-    if(rows.length>50001){
-      showError("That file has more than 50,000 rows. For this mini report, export a shorter period — four to six weeks of one process is plenty.");
+    if(rows.length>100){
+      showError("That file has more than 100 lines. For this mini report, keep the heading plus up to 99 records — 100 lines in total.");
       return;
     }
     state.rows=rows; state.headers=rows[0]; state.fileName=name; state.mode="upload";
@@ -627,8 +627,8 @@ if(typeof document!=="undefined"){
 
   function handleFile(file){
     if(!file)return;
-    if(file.size>5*1024*1024){
-      showError("That file is over 5 MB. Export a shorter period of one process — four to six weeks is plenty for this mini report.");
+    if(file.size>1*1024*1024){
+      showError("That file is over 1 MB. For this mini report, upload a CSV of up to 1 MB and 100 lines only.");
       return;
     }
     var reader=new FileReader();
