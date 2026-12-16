@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Mini Process X-Ray — DR9</title>
+<meta name="description" content="Upload a simple CSV record and see a high-level breakup of waiting, work that goes back, and what the excess waiting may cost. Processed in your browser only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9edf1; --panel:#ffffff; --panel2:#f4f6f8; --ink:#141a21; --muted:#52606d;
+  --line:#d3dae1; --accent:#c2410c; --accent-ink:#9a3412; --accent-soft:#fdeee3;
+  --teal:#0e6b5c; --teal-soft:#e2f0ec; --amber:#92600a; --amber-soft:#fbf0d3;
+  --bad:#b42318; --bad-soft:#fdecea; --bar-track:#e3e8ed;
+  --shadow:0 1px 2px rgba(20,26,33,.06),0 10px 30px rgba(20,26,33,.07);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#10151b; --panel:#1a212b; --panel2:#141b24; --ink:#eef2f6; --muted:#a7b3c0;
+    --line:#2c3744; --accent:#f07d3c; --accent-ink:#ffb287; --accent-soft:#3a2417;
+    --teal:#4cc2ab; --teal-soft:#16322c; --amber:#e8bc62; --amber-soft:#372c12;
+    --bad:#ff9a8f; --bad-soft:#3d1b18; --bar-track:#2a3441;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,select,summary,input{min-height:44px;font:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:28px 20px 64px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+/* ---------- hero ---------- */
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;font-size:.95rem}
+.brand .dots{display:grid;grid-template-columns:repeat(3,7px);gap:3px}
+.brand .dots i{width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.brand .dots i:nth-child(5){background:var(--accent)}
+.brand span{color:var(--muted);font-weight:600}
+h1{font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.05;font-weight:900;letter-spacing:-.02em;margin:26px 0 14px;max-width:17ch}
+h1 em{font-style:normal;color:var(--accent-ink)}
+.lede{font-size:clamp(1.02rem,2.2vw,1.2rem);line-height:1.55;color:var(--muted);max-width:62ch;margin:0 0 8px}
+.lede strong{color:var(--ink)}
+
+/* ---------- panels ---------- */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px;margin-top:22px}
+.panel h2{font-size:1.25rem;font-weight:800;margin:0 0 6px;letter-spacing:-.01em}
+.panel .sub{color:var(--muted);line-height:1.55;margin:0 0 16px;max-width:68ch}
+.step-no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;
+  background:var(--ink);color:var(--panel);font-weight:800;font-size:.85rem;margin-right:9px;vertical-align:-6px}
+
+/* ---------- choices / upload ---------- */
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.choices{grid-template-columns:1fr}}
+.choice{border:1.5px solid var(--line);border-radius:14px;padding:18px;background:var(--panel2);text-align:left;width:100%;cursor:pointer;color:var(--ink);transition:border-color .15s,background .15s}
+.choice:hover,.choice:focus-visible{border-color:var(--teal);outline:none}
+.choice h3{margin:0 0 6px;font-size:1.05rem;font-weight:800}
+.choice p{margin:0;color:var(--muted);line-height:1.5;font-size:.94rem}
+.choice .go{display:inline-block;margin-top:12px;font-weight:800;color:var(--teal)}
+.drop{border:1.5px dashed var(--line);border-radius:14px;padding:18px;background:var(--panel2);text-align:left;transition:border-color .15s,background .15s}
+.drop.drag{border-color:var(--accent);background:var(--accent-soft)}
+.drop h3{margin:0 0 6px;font-size:1.05rem;font-weight:800}
+.drop p{margin:0;color:var(--muted);line-height:1.5;font-size:.94rem}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;
+  font-weight:800;cursor:pointer;background:var(--accent);color:#fff;text-decoration:none}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.teal{background:var(--teal);color:#fff}
+@media (prefers-color-scheme:dark){.btn.teal{color:#0b1713}}
+.drop .btn{margin-top:12px}
+.privacy{display:flex;gap:9px;align-items:flex-start;margin-top:14px;color:var(--muted);font-size:.92rem;line-height:1.5}
+.privacy svg{flex:none;margin-top:2px;color:var(--teal)}
+.fileline{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--teal-soft);font-size:.94rem;line-height:1.5}
+.fileline.show{display:block}
+.fileline b{word-break:break-all}
+.error{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--bad-soft);color:var(--bad);line-height:1.55;font-size:.95rem}
+.error.show{display:block}
+
+/* example table */
+.example{margin-top:18px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.example table{width:100%;border-collapse:collapse;font-size:.9rem}
+.example th{background:var(--panel2);text-align:left;padding:9px 12px;font-family:"IBM Plex Mono",monospace;font-weight:600}
+.example td{padding:8px 12px;border-top:1px solid var(--line);font-family:"IBM Plex Mono",monospace;color:var(--muted)}
+.example-note{padding:10px 12px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;line-height:1.5}
+.linkbtn{background:none;border:0;padding:6px 2px;color:var(--teal);font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+
+/* mapping */
+.mapping{display:none;margin-top:18px}
+.mapping.show{display:block}
+.mapping h3{font-size:1rem;font-weight:800;margin:0 0 4px}
+.mapping p{color:var(--muted);margin:0 0 12px;line-height:1.5;font-size:.94rem}
+.mapgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:640px){.mapgrid{grid-template-columns:1fr}}
+label.field{display:block;font-weight:700;font-size:.92rem}
+label.field .hint{display:block;font-weight:500;color:var(--muted);margin-top:3px;line-height:1.45;font-size:.88rem}
+select,input[type="number"]{width:100%;margin-top:8px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+select:focus,input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+
+/* numbers */
+.numgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.numgrid{grid-template-columns:1fr}}
+.inputrow{display:flex;align-items:center;gap:10px;margin-top:8px}
+.inputrow .unit{font-family:"IBM Plex Mono",monospace;color:var(--muted);white-space:nowrap}
+.inputrow input{margin-top:0}
+.blank-note{margin-top:14px;color:var(--muted);font-size:.92rem;line-height:1.55}
+
+/* ---------- report ---------- */
+#report{display:none}
+#report.show{display:block}
+.badge{display:inline-block;padding:5px 11px;border-radius:999px;font-weight:800;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase}
+.badge.sample{background:var(--amber-soft);color:var(--amber)}
+.badge.yours{background:var(--teal-soft);color:var(--teal)}
+.report-head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+.report-meta{color:var(--muted);line-height:1.55;margin:10px 0 0;font-size:.95rem}
+.headline-figure{margin:20px 0 4px;padding:22px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
+.headline-figure .label{font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:.8rem}
+.headline-figure .big{font-size:clamp(2.1rem,6vw,3.2rem);font-weight:900;letter-spacing:-.02em;line-height:1.1;margin:6px 0}
+.headline-figure .big .per{display:block;margin-top:5px;font-size:1.05rem;font-weight:700;color:var(--muted);letter-spacing:0}
+.headline-figure p{margin:6px 0 0;color:var(--muted);line-height:1.55;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.kpis{grid-template-columns:1fr}}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--panel)}
+.kpi .v{font-size:1.65rem;font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.kpi .v small{font-size:.95rem;font-weight:700;color:var(--muted)}
+.kpi .k{font-weight:800;margin-top:5px;font-size:.94rem}
+.kpi .d{color:var(--muted);font-size:.88rem;line-height:1.5;margin-top:3px}
+
+h3.section{font-size:1.08rem;font-weight:800;margin:28px 0 6px}
+p.section-sub{color:var(--muted);line-height:1.55;margin:0 0 14px;max-width:70ch}
+
+/* stacked breakup */
+.stack{display:flex;height:34px;border-radius:9px;overflow:hidden;border:1px solid var(--line)}
+.stack .seg-ok{background:var(--teal)}
+.stack .seg-excess{background:var(--accent)}
+.stack .seg-all{background:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:10px;font-size:.92rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.legend b{color:var(--ink)}
+
+/* handover bars */
+.bars{display:grid;gap:14px}
+.bar-row .bar-top{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;align-items:baseline}
+.bar-row .name{font-weight:800}
+.bar-row .name .arrow{color:var(--muted);font-weight:600}
+.bar-row .nums{color:var(--muted);font-size:.9rem;font-family:"IBM Plex Mono",monospace}
+.bar-track{height:14px;background:var(--bar-track);border-radius:7px;margin-top:6px;overflow:hidden}
+.bar-fill{height:100%;background:var(--accent);border-radius:7px;min-width:3px}
+.bar-fill.teal{background:var(--teal)}
+
+/* steps table -> cards on phone */
+.steps{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.steps table{width:100%;border-collapse:collapse}
+.steps th{background:var(--panel2);text-align:left;padding:10px 14px;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.steps td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+.steps td.num,.steps th.num{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+.steps .stepname{font-weight:800}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-weight:800;font-size:.8rem;white-space:nowrap}
+@media(max-width:640px){
+  .steps table,.steps tbody,.steps tr,.steps td{display:block;width:100%}
+  .steps thead{display:none}
+  .steps tr{border-top:1px solid var(--line);padding:12px 14px}
+  .steps tr:first-child{border-top:0}
+  .steps td{border-top:0;padding:2px 0}
+  .steps td.num{text-align:left}
+  .steps td.num::before{content:attr(data-label) ": ";font-family:"Archivo",sans-serif;color:var(--muted);font-size:.85rem}
+}
+
+.callout{margin-top:24px;padding:18px;border-radius:14px;background:var(--amber-soft);line-height:1.6}
+.callout h3{margin:0 0 6px;font-size:1.02rem}
+.callout p{margin:0;color:var(--ink)}
+.callout ul{margin:8px 0 0;padding-left:20px}
+.callout li{margin:4px 0}
+
+details{margin-top:20px;border:1px solid var(--line);border-radius:12px;padding:4px 16px;background:var(--panel2)}
+summary{cursor:pointer;font-weight:800;padding:12px 0;display:flex;align-items:center}
+details .body{padding:0 0 16px;color:var(--muted);line-height:1.65}
+details .body p{margin:8px 0}
+details code{font-family:"IBM Plex Mono",monospace;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink);font-size:.9em}
+
+/* CTA */
+.cta{margin-top:22px;border-radius:16px;padding:26px;background:var(--ink);color:var(--panel);box-shadow:var(--shadow)}
+.cta h2{margin:0 0 8px;font-size:1.45rem;font-weight:900;letter-spacing:-.01em}
+.cta p{margin:0 0 18px;line-height:1.6;opacity:.85;max-width:64ch}
+.cta .row{display:flex;flex-wrap:wrap;gap:12px}
+.cta .btn.secondary{color:var(--panel);border-color:color-mix(in srgb,var(--panel) 45%,transparent)}
+footer{margin-top:30px;color:var(--muted);font-size:.92rem;line-height:1.6}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <div class="brand"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>DR9 <span>· Mini Process X-Ray</span></div>
+
+  <h1>Where is this process <em>losing time?</em></h1>
+  <p class="lede">Upload a simple record of one process — order number, step, time — and see a high-level breakup: <strong>how long an order takes, where it waits, how often work goes back,</strong> and what the excess waiting may cost. This is a taste of a DR9 one-process study, not the study itself.</p>
+
+  <!-- STEP 1 -->
+  <section class="panel" aria-labelledby="s1">
+    <h2 id="s1"><span class="step-no">1</span>Start with sample data, or your own record</h2>
+    <p class="sub">No file handy? The sample is a made-up order process, clearly labelled. Your own file is read on this device only.</p>
+
+    <div class="choices">
+      <button type="button" class="choice" id="sampleBtn">
+        <h3>Try the sample first</h3>
+        <p>48 sample orders, from “Order received” to “Delivered”, with waiting and work going back built in. Example figures are filled in and labelled — change them and watch the report move.</p>
+        <span class="go">See the sample report →</span>
+      </button>
+
+      <div class="drop" id="dropZone">
+        <h3>Upload your CSV</h3>
+        <p>Drag and drop a <span class="mono">.csv</span> file here, or choose one. Three columns are enough: order number, step, time. Up to 5&nbsp;MB / 50,000 rows.</p>
+        <button type="button" class="btn" id="chooseBtn">Choose CSV file</button>
+        <input class="sr" type="file" id="fileInput" aria-label="Choose CSV file to upload" accept=".csv,text/csv,text/plain">
+      </div>
+    </div>
+
+    <div class="privacy">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <span><strong>Your file never leaves this browser.</strong> Nothing is uploaded, sent, or stored. Close the tab and it is gone. Still, remove customer names, prices and phone numbers first — order numbers and step names are all this needs.</span>
+    </div>
+
+    <div class="fileline" id="fileLine" role="status"></div>
+    <div class="error" id="errorBox" role="alert"></div>
+
+    <div class="example" aria-label="Example CSV format">
+      <table>
+        <thead><tr><th>order_id</th><th>step</th><th>time</th></tr></thead>
+        <tbody>
+          <tr><td>ORD-1042</td><td>Order received</td><td>2026-11-03 09:15</td></tr>
+          <tr><td>ORD-1042</td><td>Credit check</td><td>2026-11-03 14:40</td></tr>
+          <tr><td>ORD-1042</td><td>Picking</td><td>2026-11-05 10:02</td></tr>
+        </tbody>
+      </table>
+      <div class="example-note">One row each time an order reaches a step. Column names can differ — this page will ask you to confirm which column is which.
+        <button type="button" class="linkbtn" id="templateBtn">Download a blank template CSV</button>
+      </div>
+    </div>
+
+    <div class="mapping" id="mapping">
+      <h3>Confirm your columns</h3>
+      <p>We guessed from your headings. Change any that are wrong — the report updates straight away.</p>
+      <div class="mapgrid">
+        <label class="field">Order / case number
+          <select id="mapCase"></select>
+        </label>
+        <label class="field">Step
+          <select id="mapStep"></select>
+        </label>
+        <label class="field">Time
+          <select id="mapTime"></select>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="panel" aria-labelledby="s2">
+    <h2 id="s2"><span class="step-no">2</span>Your two numbers</h2>
+    <p class="sub">Money only appears from figures you enter. Leave a box blank and that figure is simply not calculated — there is no hidden rate behind this page.</p>
+    <div class="numgrid">
+      <label class="field">Cost of one hour
+        <span class="hint">Roughly what an hour of the people tied up in this process costs, in ringgit. Your estimate, not ours.</span>
+        <span class="inputrow"><span class="unit">RM</span><input type="number" id="rateInput" min="0" step="any" inputmode="decimal" placeholder="e.g. 25"><span class="unit">/ hour</span></span>
+      </label>
+      <label class="field">Acceptable waiting between steps
+        <span class="hint">How long an order may reasonably sit between one step and the next before it counts as excess waiting.</span>
+        <span class="inputrow"><input type="number" id="waitInput" min="0" step="any" inputmode="decimal" placeholder="e.g. 12"><span class="unit">hours</span></span>
+      </label>
+    </div>
+    <p class="blank-note" id="numbersNote">Both boxes start blank for your own file. The sample fills in labelled example figures (RM 25/hour, 12 hours) so you can see the full report — clear them to see what blank does.</p>
+  </section>
+
+  <!-- REPORT -->
+  <section class="panel" id="report" aria-labelledby="reportTitle" aria-live="polite">
+    <div class="report-head">
+      <div>
+        <span class="badge sample" id="reportBadge">Sample — illustrative</span>
+        <h2 id="reportTitle" style="margin-top:12px">High-level gap breakup</h2>
+        <p class="report-meta" id="reportMeta"></p>
+      </div>
+      <button type="button" class="btn secondary" id="downloadBtn">Download this summary (.txt)</button>
+    </div>
+
+    <div class="headline-figure">
+      <div class="label" id="headlineLabel">Excess waiting</div>
+      <div class="big" id="headlineBig">—</div>
+      <p id="headlineText"></p>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <h3 class="section">Where the time between steps goes</h3>
+    <p class="section-sub" id="stackSub"></p>
+    <div class="stack" id="stack" role="img" aria-label="Breakup of time between steps"></div>
+    <div class="legend" id="stackLegend"></div>
+
+    <h3 class="section">Slowest handovers</h3>
+    <p class="section-sub" id="barsSub"></p>
+    <div class="bars" id="bars"></div>
+
+    <h3 class="section">Step by step</h3>
+    <p class="section-sub">How many orders reached each step, and how often an order came back to a step it had already passed.</p>
+    <div class="steps"><table>
+      <thead><tr><th>Step</th><th class="num">Orders reaching it</th><th class="num">Times recorded</th><th class="num">Work came back here</th></tr></thead>
+      <tbody id="stepsBody"></tbody>
+    </table></div>
+
+    <div class="callout">
+      <h3>What this mini report cannot see</h3>
+      <p>It reads only the three columns you gave it. A full DR9 study checks the record first, then confirms the missing pieces with the process owner before any figure is called real:</p>
+      <ul>
+        <li>whether the record is complete and the times can be trusted;</li>
+        <li>how long the work itself takes at each step, separate from waiting;</li>
+        <li>your agreed targets, rates and acceptable waiting — confirmed in writing;</li>
+        <li>why work goes back, and which one fix to do first.</li>
+      </ul>
+    </div>
+
+    <details>
+      <summary>How every figure above is calculated</summary>
+      <div class="body" id="formulaBody"></div>
+    </details>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Want this checked properly, on one process?</h2>
+    <p>DR9 measures one high-impact process from the record you already keep, ranks the gaps in ringgit, and names the one thing to fix first. Process first — no new technology is assumed, and no saving is promised.</p>
+    <div class="row">
+      <a class="btn" href="https://digitalroot9.com/">Visit digitalroot9.com</a>
+      <a class="btn secondary" href="https://digitalroot9.com/waste-receipt/">Or price one repeated delay</a>
+    </div>
+  </section>
+
+  <footer>DR9 — process improvement, measured first. This mini report is illustrative: figures come only from the file and numbers on this page, and a shown cost is an estimate of time lost, not a promised saving. Fixing a gap is a separate, scoped job.</footer>
+</main>
+
+<script>
+"use strict";
+/* ================= pure helpers (also testable outside the page) ================= */
+
+function parseCSV(text){
+  if(text.charCodeAt(0)===0xFEFF) text=text.slice(1);
+  var firstLine=text.split(/\r?\n/,1)[0]||"";
+  var counts={",":0,";":0,"\t":0};
+  var inQ=false;
+  for(var i=0;i<firstLine.length;i++){
+    var ch=firstLine[i];
+    if(ch==='"') inQ=!inQ;
+    else if(!inQ && counts.hasOwnProperty(ch)) counts[ch]++;
+  }
+  var delim=",",best=-1;
+  for(var d in counts){ if(counts[d]>best){best=counts[d];delim=d;} }
+  var rows=[],row=[],field="",quoted=false;
+  for(var j=0;j<text.length;j++){
+    var c=text[j];
+    if(quoted){
+      if(c==='"'){
+        if(text[j+1]==='"'){field+='"';j++;}
+        else quoted=false;
+      } else field+=c;
+    } else if(c==='"' && field===""){ quoted=true; }
+    else if(c===delim){ row.push(field); field=""; }
+    else if(c==="\n"||c==="\r"){
+      if(c==="\r"&&text[j+1]==="\n") j++;
+      row.push(field); field="";
+      if(row.length>1||row[0].trim()!=="") rows.push(row);
+      row=[];
+    } else field+=c;
+  }
+  row.push(field);
+  if(row.length>1||row[0].trim()!=="") rows.push(row);
+  return rows;
+}
+
+/* Parse a timestamp: ISO, DD/MM/YYYY, DD-MM-YYYY, with optional time; Excel serials too. */
+function parseTime(raw){
+  if(raw==null) return null;
+  var s=String(raw).trim();
+  if(!s) return null;
+  if(/^\d+(\.\d+)?$/.test(s)){
+    var n=parseFloat(s);
+    if(n>20000&&n<80000){ /* Excel serial date */
+      return new Date(Math.round((n-25569)*86400000));
+    }
+    return null;
+  }
+  var m=s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+  if(m) return makeDate(+m[1],+m[2],+m[3],+(m[4]||0),+(m[5]||0),+(m[6]||0));
+  m=s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})(?:[ ,]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(am|pm)?)?/i);
+  if(m){
+    var hh=+(m[4]||0);
+    if(m[7]){ var ap=m[7].toLowerCase(); if(ap==="pm"&&hh<12)hh+=12; if(ap==="am"&&hh===12)hh=0; }
+    return makeDate(+m[3],+m[2],+m[1],hh,+(m[5]||0),+(m[6]||0)); /* day first */
+  }
+  var t=Date.parse(s);
+  return isNaN(t)?null:new Date(t);
+}
+function makeDate(y,mo,d,h,mi,se){
+  var dt=new Date(y,mo-1,d,h,mi,se);
+  return (dt.getFullYear()===y&&dt.getMonth()===mo-1&&dt.getDate()===d)?dt:null;
+}
+
+function guessColumns(headers){
+  var h=headers.map(function(x){return String(x).toLowerCase().trim();});
+  function find(words,exclude){
+    for(var w=0;w<words.length;w++)
+      for(var i=0;i<h.length;i++)
+        if(h[i].indexOf(words[w])>-1 && exclude.indexOf(i)===-1) return i;
+    return -1;
+  }
+  var time=find(["timestamp","datetime","date","time"],[]);
+  var step=find(["step","activity","stage","status","event","task","process"],[time]);
+  var kase=find(["case","order","job","ticket","invoice","reference","ref","id","number","no"],[time,step]);
+  var used=[time,step,kase].filter(function(x){return x>-1;});
+  function firstFree(){ for(var i=0;i<h.length;i++) if(used.indexOf(i)===-1){used.push(i);return i;} return 0; }
+  if(kase===-1) kase=firstFree();
+  if(step===-1) step=firstFree();
+  if(time===-1) time=firstFree();
+  return {kase:kase,step:step,time:time};
+}
+
+/* events: [{id, step, time(Date)}] ; opts: {rate (RM/h or null), acceptable (hours or null)} */
+function analyse(events,opts){
+  opts=opts||{};
+  var rate=(typeof opts.rate==="number"&&opts.rate>0)?opts.rate:null;
+  var acceptable=(typeof opts.acceptable==="number"&&opts.acceptable>=0)?opts.acceptable:null;
+  var byCase={},order=[];
+  events.forEach(function(e){
+    if(!byCase[e.id]){byCase[e.id]=[];order.push(e.id);}
+    byCase[e.id].push(e);
+  });
+  var leads=[],totalBetween=0,excess=0,gapCount=0;
+  var returnCases=0,returnEvents=0,handovers={},steps={},stepOrder=[];
+  var minT=null,maxT=null;
+  order.forEach(function(id){
+    var ev=byCase[id].slice().sort(function(a,b){return a.time-b.time;});
+    ev.forEach(function(e){
+      if(!minT||e.time<minT)minT=e.time;
+      if(!maxT||e.time>maxT)maxT=e.time;
+      if(!steps[e.step]){steps[e.step]={name:e.step,times:0,cases:{},returns:0};stepOrder.push(e.step);}
+      steps[e.step].times++; steps[e.step].cases[id]=true;
+    });
+    if(ev.length>1) leads.push((ev[ev.length-1].time-ev[0].time)/3600000);
+    var seen={},caseReturned=false;
+    seen[ev[0].step]=true;
+    for(var i=1;i<ev.length;i++){
+      var gap=(ev[i].time-ev[i-1].time)/3600000;
+      if(gap<0)gap=0;
+      totalBetween+=gap; gapCount++;
+      var ex=acceptable==null?null:Math.max(0,gap-acceptable);
+      if(ex!=null)excess+=ex;
+      var key=ev[i-1].step+"\u0001"+ev[i].step;
+      if(!handovers[key])handovers[key]={from:ev[i-1].step,to:ev[i].step,count:0,total:0,excess:0};
+      handovers[key].count++; handovers[key].total+=gap;
+      if(ex!=null)handovers[key].excess+=ex;
+      if(seen[ev[i].step]&&ev[i].step!==ev[i-1].step){
+        returnEvents++; caseReturned=true; steps[ev[i].step].returns++;
+      }
+      seen[ev[i].step]=true;
+    }
+    if(caseReturned)returnCases++;
+  });
+  leads.sort(function(a,b){return a-b;});
+  function avg(a){return a.length?a.reduce(function(s,x){return s+x;},0)/a.length:null;}
+  function median(a){return a.length?(a.length%2?a[(a.length-1)/2]:(a[a.length/2-1]+a[a.length/2])/2):null;}
+  var hList=Object.keys(handovers).map(function(k){return handovers[k];});
+  hList.forEach(function(h){h.avg=h.total/h.count;});
+  hList.sort(function(a,b){return (acceptable==null?b.total:b.excess)-(acceptable==null?a.total:a.excess);});
+  var periodDays=(minT&&maxT)?(maxT-minT)/86400000:0;
+  var gapMoney=(rate!=null&&acceptable!=null)?excess*rate:null;
+  return {
+    cases:order.length, events:events.length,
+    singleEventCases:order.length-leads.length,
+    avgLead:avg(leads), medianLead:median(leads),
+    maxLead:leads.length?leads[leads.length-1]:null,
+    totalBetween:totalBetween, gapCount:gapCount,
+    avgGap:gapCount?totalBetween/gapCount:null,
+    excess:(acceptable==null?null:excess),
+    withinAcceptable:(acceptable==null?null:totalBetween-excess),
+    returnCases:returnCases, returnEvents:returnEvents,
+    returnPct:order.length?returnCases/order.length*100:0,
+    handovers:hList,
+    steps:stepOrder.map(function(n){var s=steps[n];return{name:s.name,times:s.times,cases:Object.keys(s.cases).length,returns:s.returns};}),
+    minT:minT,maxT:maxT,periodDays:periodDays,
+    rate:rate,acceptable:acceptable,gapMoney:gapMoney,
+    monthlyMoney:(gapMoney!=null&&periodDays>=7)?gapMoney/(periodDays/30.44):null,
+    moneyPerCase:(gapMoney!=null&&order.length)?gapMoney/order.length:null
+  };
+}
+
+/* Deterministic sample: 48 orders over about six weeks. Labelled sample, not a client. */
+function sampleEvents(){
+  var seed=20261216;
+  function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
+  var flow=["Order received","Credit check","Picking","Packing","Dispatch","Delivered"];
+  var baseWait=[0,4,14,5,16,12]; /* typical hours before each step */
+  var events=[];
+  var start=new Date(2026,9,5,9,0,0);
+  for(var c=0;c<48;c++){
+    var t=new Date(start.getTime()+c*20*3600000+rnd()*10*3600000);
+    var id="SAMPLE-"+(1001+c);
+    events.push({id:id,step:flow[0],time:new Date(t)});
+    for(var s=1;s<flow.length;s++){
+      var wait=baseWait[s]*(0.35+rnd()*1.7);
+      if(s===2&&rnd()<0.28)wait+=24+rnd()*36;          /* picking queue */
+      if(s===1&&rnd()<0.22)wait+=16+rnd()*24;          /* credit hold */
+      t=new Date(t.getTime()+wait*3600000);
+      events.push({id:id,step:flow[s],time:new Date(t)});
+      if(s===2&&rnd()<0.18){                            /* back to credit check */
+        t=new Date(t.getTime()+(5+rnd()*20)*3600000);
+        events.push({id:id,step:"Credit check",time:new Date(t)});
+        t=new Date(t.getTime()+(8+rnd()*30)*3600000);
+        events.push({id:id,step:"Picking",time:new Date(t)});
+      }
+      if(s===3&&rnd()<0.12){                            /* back to picking */
+        t=new Date(t.getTime()+(4+rnd()*14)*3600000);
+        events.push({id:id,step:"Picking",time:new Date(t)});
+        t=new Date(t.getTime()+(6+rnd()*18)*3600000);
+        events.push({id:id,step:"Packing",time:new Date(t)});
+      }
+    }
+  }
+  return events;
+}
+
+/* ================= page wiring ================= */
+if(typeof document!=="undefined"){
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var state={mode:null,rows:null,headers:null,events:null,skipped:0,fileName:"",result:null};
+
+  function fmtRM(n){
+    if(n==null||!isFinite(n))return "—";
+    return "RM "+Math.round(n).toLocaleString("en-MY");
+  }
+  function fmtHours(h){
+    if(h==null||!isFinite(h))return "—";
+    if(h<1)return Math.round(h*60)+" min";
+    if(h<100)return (Math.round(h*10)/10).toLocaleString("en-MY")+" hrs";
+    return Math.round(h).toLocaleString("en-MY")+" hrs";
+  }
+  function fmtLead(h){
+    if(h==null||!isFinite(h))return "—";
+    if(h>=48)return (Math.round(h/24*10)/10).toLocaleString("en-MY")+" days";
+    return fmtHours(h);
+  }
+  function fmtNum(n){return n==null?"—":Math.round(n).toLocaleString("en-MY");}
+  function fmtDate(d){
+    if(!d)return "—";
+    return d.toLocaleDateString("en-MY",{day:"numeric",month:"short",year:"numeric"});
+  }
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function numOrNull(el){
+    var v=el.value.trim();
+    if(v==="")return null;
+    var n=parseFloat(v);
+    return isFinite(n)&&n>=0?n:null;
+  }
+  function showError(msg){
+    var b=$("errorBox");
+    if(msg){b.textContent=msg;b.classList.add("show");}
+    else{b.textContent="";b.classList.remove("show");}
+  }
+
+  function eventsFromRows(){
+    var ci=+$("mapCase").value, si=+$("mapStep").value, ti=+$("mapTime").value;
+    var events=[],skipped=0;
+    for(var i=1;i<state.rows.length;i++){
+      var r=state.rows[i];
+      var id=(r[ci]||"").trim(), step=(r[si]||"").trim(), time=parseTime(r[ti]||"");
+      if(!id||!step||!time){skipped++;continue;}
+      events.push({id:id,step:step,time:time});
+    }
+    state.skipped=skipped;
+    return events;
+  }
+
+  function fillMapping(headers,guess){
+    [["mapCase",guess.kase],["mapStep",guess.step],["mapTime",guess.time]].forEach(function(pair){
+      var sel=$(pair[0]); sel.innerHTML="";
+      headers.forEach(function(h,i){
+        var o=document.createElement("option");
+        o.value=i; o.textContent=(h||"").trim()||("Column "+(i+1));
+        sel.appendChild(o);
+      });
+      sel.value=pair[1];
+    });
+    $("mapping").classList.add("show");
+  }
+
+  function loadCSV(text,name){
+    showError("");
+    var rows=parseCSV(text);
+    if(rows.length<3){
+      showError("That file has too few rows to read. It needs a heading row plus at least two records — one order reaching two steps.");
+      return;
+    }
+    if(rows.length>50001){
+      showError("That file has more than 50,000 rows. For this mini report, export a shorter period — four to six weeks of one process is plenty.");
+      return;
+    }
+    state.rows=rows; state.headers=rows[0]; state.fileName=name; state.mode="upload";
+    fillMapping(rows[0],guessColumns(rows[0]));
+    state.events=eventsFromRows();
+    if(state.events.length<2){
+      showError("We could not read order, step and time from that file. Check the column choices above — dates like 2026-11-03 09:15 or 03/11/2026 09:15 work best.");
+      $("report").classList.remove("show");
+      return;
+    }
+    var fl=$("fileLine");
+    fl.innerHTML="Reading <b>"+esc(name)+"</b> in this browser only — "+fmtNum(state.events.length)+" records used"+
+      (state.skipped?(", "+fmtNum(state.skipped)+" row(s) skipped because order, step or time was missing or unreadable"):"")+".";
+    fl.classList.add("show");
+    render();
+    $("report").scrollIntoView({block:"start"});
+  }
+
+  function handleFile(file){
+    if(!file)return;
+    if(file.size>5*1024*1024){
+      showError("That file is over 5 MB. Export a shorter period of one process — four to six weeks is plenty for this mini report.");
+      return;
+    }
+    var reader=new FileReader();
+    reader.onload=function(){loadCSV(String(reader.result||""),file.name);};
+    reader.onerror=function(){showError("That file could not be read. Try exporting it again as CSV.");};
+    reader.readAsText(file);
+  }
+
+  function render(){
+    if(!state.events||state.events.length<2)return;
+    var rate=numOrNull($("rateInput"));
+    var acceptable=numOrNull($("waitInput"));
+    if(rate===0)rate=null;
+    var r=analyse(state.events,{rate:rate,acceptable:acceptable});
+    state.result=r;
+    var sample=state.mode==="sample";
+
+    var badge=$("reportBadge");
+    badge.textContent=sample?"Sample data — illustrative":"Your file — illustrative";
+    badge.className="badge "+(sample?"sample":"yours");
+    $("reportMeta").textContent=
+      fmtNum(r.cases)+" orders · "+fmtNum(r.events)+" records · "+fmtDate(r.minT)+" to "+fmtDate(r.maxT)+
+      (r.singleEventCases?(" · "+fmtNum(r.singleEventCases)+" order(s) with only one record, left out of the average time"):"")+
+      (sample?". Made-up orders to show the shape of a report — not a client, not real figures.":"");
+
+    /* headline */
+    var label=$("headlineLabel"),big=$("headlineBig"),text=$("headlineText");
+    if(r.gapMoney!=null){
+      label.textContent="Excess waiting, priced with your figures";
+      big.innerHTML=esc(fmtRM(r.gapMoney))+(r.monthlyMoney!=null?' <span class="per">in this file · about '+esc(fmtRM(r.monthlyMoney))+" a month at this pace</span>":"");
+      text.textContent="Orders sat between steps for "+fmtHours(r.totalBetween)+" in total. "+
+        fmtHours(r.excess)+" of that was beyond your acceptable "+fmtHours(r.acceptable)+" per handover. "+
+        "At your RM "+r.rate.toLocaleString("en-MY")+"/hour, that excess waiting is "+fmtRM(r.gapMoney)+
+        " — about "+fmtRM(r.moneyPerCase)+" per order. It is time tied up, not a promised saving.";
+    }else if(r.excess!=null){
+      label.textContent="Excess waiting";
+      big.textContent=fmtHours(r.excess);
+      text.textContent="Orders sat between steps for "+fmtHours(r.totalBetween)+" in total; "+fmtHours(r.excess)+
+        " was beyond your acceptable "+fmtHours(r.acceptable)+" per handover. Enter your cost of one hour above to price it in ringgit.";
+    }else{
+      label.textContent="Time orders spent between steps";
+      big.textContent=fmtHours(r.totalBetween);
+      text.textContent="That is the total time orders sat between one step and the next. Enter your acceptable waiting above and this report will split out the excess — then your cost of one hour prices it in ringgit. Nothing is assumed for you.";
+    }
+
+    /* KPI tiles */
+    var slowest=r.handovers[0];
+    var kpis=[
+      {v:fmtLead(r.avgLead),k:"How long an order takes",d:"Average, first step to last. Half of orders finish within "+fmtLead(r.medianLead)+"; the slowest took "+fmtLead(r.maxLead)+"."},
+      {v:fmtHours(r.avgGap),k:"Average wait between steps",d:"Across "+fmtNum(r.gapCount)+" handovers from one step to the next."},
+      {v:Math.round(r.returnPct)+"%",k:"Orders where work went back",d:fmtNum(r.returnCases)+" of "+fmtNum(r.cases)+" orders returned to a step already passed ("+fmtNum(r.returnEvents)+" returns in total)."},
+      slowest?{v:esc(slowest.from)+" → "+esc(slowest.to),k:"Slowest handover",d:"Averaging "+fmtHours(slowest.avg)+" across "+fmtNum(slowest.count)+" orders." ,small:true}
+             :{v:"—",k:"Slowest handover",d:"Not enough records."}
+    ];
+    $("kpis").innerHTML=kpis.map(function(t){
+      return '<div class="kpi"><div class="v"'+(t.small?' style="font-size:1.15rem;line-height:1.35"':"")+">"+t.v+'</div><div class="k">'+esc(t.k)+'</div><div class="d">'+esc(t.d)+"</div></div>";
+    }).join("");
+
+    /* stacked breakup */
+    var stack=$("stack"),legend=$("stackLegend");
+    if(r.excess!=null&&r.totalBetween>0){
+      var pctEx=r.excess/r.totalBetween*100;
+      $("stackSub").textContent="All time between steps, split by your acceptable waiting of "+fmtHours(r.acceptable)+" per handover.";
+      stack.innerHTML='<div class="seg-ok" style="width:'+(100-pctEx)+'%"></div><div class="seg-excess" style="width:'+pctEx+'%"></div>';
+      stack.setAttribute("aria-label","Within acceptable waiting "+fmtHours(r.withinAcceptable)+", excess waiting "+fmtHours(r.excess));
+      legend.innerHTML=
+        '<span><i style="background:var(--teal)"></i>Within acceptable: <b>'+fmtHours(r.withinAcceptable)+"</b> ("+Math.round(100-pctEx)+"%)</span>"+
+        '<span><i style="background:var(--accent)"></i>Excess waiting: <b>'+fmtHours(r.excess)+"</b> ("+Math.round(pctEx)+"%)</span>";
+    }else{
+      $("stackSub").textContent="All time between steps. Enter your acceptable waiting in step 2 to split this into acceptable and excess.";
+      stack.innerHTML='<div class="seg-all" style="width:100%"></div>';
+      stack.setAttribute("aria-label","Total time between steps "+fmtHours(r.totalBetween));
+      legend.innerHTML='<span><i style="background:var(--muted)"></i>Total between steps: <b>'+fmtHours(r.totalBetween)+"</b></span>";
+    }
+
+    /* handover bars */
+    var top=r.handovers.slice(0,6);
+    var useExcess=r.excess!=null;
+    $("barsSub").textContent=useExcess
+      ?"Ranked by excess waiting — time beyond your acceptable "+fmtHours(r.acceptable)+" per handover. This is where a study would look first."
+      :"Ranked by total time between steps. Enter your acceptable waiting in step 2 to rank by excess instead.";
+    var maxVal=Math.max.apply(null,top.map(function(h){return useExcess?h.excess:h.total;}).concat([0.0001]));
+    $("bars").innerHTML=top.map(function(h){
+      var val=useExcess?h.excess:h.total;
+      var money=(useExcess&&r.rate!=null)?" · "+fmtRM(h.excess*r.rate):"";
+      return '<div class="bar-row"><div class="bar-top"><span class="name">'+esc(h.from)+' <span class="arrow">→</span> '+esc(h.to)+
+        '</span><span class="nums">'+fmtHours(val)+(useExcess?" excess":" total")+" · avg "+fmtHours(h.avg)+" · "+fmtNum(h.count)+" orders"+money+
+        '</span></div><div class="bar-track"><div class="bar-fill'+(useExcess?"":" teal")+'" style="width:'+Math.max(1.5,val/maxVal*100)+'%"></div></div></div>';
+    }).join("")||'<p class="section-sub">No handovers to show.</p>';
+
+    /* steps table */
+    $("stepsBody").innerHTML=r.steps.map(function(s){
+      return "<tr><td><span class=\"stepname\">"+esc(s.name)+"</span></td>"+
+        '<td class="num" data-label="Orders reaching it">'+fmtNum(s.cases)+"</td>"+
+        '<td class="num" data-label="Times recorded">'+fmtNum(s.times)+"</td>"+
+        '<td class="num" data-label="Work came back here">'+(s.returns?('<span class="pill">'+fmtNum(s.returns)+" returns</span>"):"0")+"</td></tr>";
+    }).join("");
+
+    /* formula */
+    $("formulaBody").innerHTML=
+      "<p><strong>How long an order takes</strong> = last recorded time − first recorded time, averaged over orders with at least two records.</p>"+
+      "<p><strong>Time between steps</strong> = each step's time − the previous step's time, added across all orders. It includes any work done in between, because this mini report has no separate work time — a full study separates the two.</p>"+
+      (r.acceptable!=null
+        ?"<p><strong>Excess waiting</strong> = for each handover, <code>max(0, time between steps − "+fmtHours(r.acceptable)+")</code>, added up: "+fmtHours(r.excess)+".</p>"
+        :"<p><strong>Excess waiting</strong> is not calculated until you enter acceptable waiting. Blank stays blank.</p>")+
+      (r.gapMoney!=null
+        ?"<p><strong>Ringgit figure</strong> = excess waiting × your rate = "+fmtHours(r.excess)+" × RM "+r.rate.toLocaleString("en-MY")+"/hour = "+fmtRM(r.gapMoney)+"."+
+          (r.monthlyMoney!=null?" The monthly figure spreads that over the "+Math.round(r.periodDays)+" days covered by the file.":"")+"</p>"
+        :"<p><strong>Ringgit figure</strong> appears only when both your acceptable waiting and your cost of one hour are entered. No rate is assumed.</p>")+
+      "<p><strong>Work went back</strong> = an order reaches a step it had already passed earlier. Same step recorded twice in a row does not count.</p>"+
+      "<p>Weekends, holidays and working hours are not removed in this mini report, so waiting over a weekend counts in full. A full study agrees the working calendar with you first.</p>";
+
+    $("report").classList.add("show");
+  }
+
+  /* events */
+  $("sampleBtn").addEventListener("click",function(){
+    showError("");
+    state.mode="sample"; state.rows=null; state.skipped=0;
+    state.events=sampleEvents();
+    $("mapping").classList.remove("show");
+    var fl=$("fileLine");
+    fl.innerHTML="Showing the <b>labelled sample</b> — 48 made-up orders. Example figures below (RM 25/hour, 12 hours acceptable waiting) are filled in so the full report shows; change or clear them freely.";
+    fl.classList.add("show");
+    if($("rateInput").value.trim()==="")$("rateInput").value="25";
+    if($("waitInput").value.trim()==="")$("waitInput").value="12";
+    render();
+    $("report").scrollIntoView({block:"start"});
+  });
+
+  $("chooseBtn").addEventListener("click",function(){$("fileInput").click();});
+  $("fileInput").addEventListener("change",function(){
+    handleFile(this.files&&this.files[0]);
+    this.value="";
+  });
+  var dz=$("dropZone");
+  ["dragenter","dragover"].forEach(function(ev){
+    dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add("drag");});
+  });
+  ["dragleave","drop"].forEach(function(ev){
+    dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove("drag");});
+  });
+  dz.addEventListener("drop",function(e){
+    var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+    handleFile(f);
+  });
+
+  ["mapCase","mapStep","mapTime"].forEach(function(id){
+    $(id).addEventListener("change",function(){
+      if(!state.rows)return;
+      state.events=eventsFromRows();
+      if(state.events.length<2){
+        showError("With those column choices, order, step and time could not be read. Try another combination.");
+        $("report").classList.remove("show");
+        return;
+      }
+      showError("");
+      render();
+    });
+  });
+  ["rateInput","waitInput"].forEach(function(id){
+    $(id).addEventListener("input",render);
+  });
+
+  function download(name,text){
+    var blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a");
+    a.href=url;a.download=name;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},2000);
+  }
+  $("templateBtn").addEventListener("click",function(){
+    download("mini-process-xray-template.csv",
+      "order_id,step,time\nORD-1042,Order received,2026-11-03 09:15\nORD-1042,Credit check,2026-11-03 14:40\nORD-1042,Picking,2026-11-05 10:02\n");
+  });
+  $("downloadBtn").addEventListener("click",function(){
+    var r=state.result; if(!r)return;
+    var sample=state.mode==="sample";
+    var lines=[
+      "Mini Process X-Ray — high-level gap breakup",
+      sample?"SAMPLE DATA — illustrative, not a client":"Your file — illustrative ("+state.fileName+")",
+      "Processed in the browser only; nothing was uploaded or stored.",
+      "",
+      "Orders: "+r.cases+"   Records: "+r.events+"   Period: "+fmtDate(r.minT)+" to "+fmtDate(r.maxT),
+      "How long an order takes (average): "+fmtLead(r.avgLead)+"   Half finish within: "+fmtLead(r.medianLead),
+      "Total time between steps: "+fmtHours(r.totalBetween)+"   Average per handover: "+fmtHours(r.avgGap),
+      "Orders where work went back: "+r.returnCases+" of "+r.cases+" ("+Math.round(r.returnPct)+"%)",
+      r.excess!=null?("Excess waiting beyond "+fmtHours(r.acceptable)+" per handover: "+fmtHours(r.excess))
+                    :"Excess waiting: not calculated (acceptable waiting left blank)",
+      r.gapMoney!=null?("Excess waiting at RM "+r.rate+"/hour: "+fmtRM(r.gapMoney)+
+                        (r.monthlyMoney!=null?"  (about "+fmtRM(r.monthlyMoney)+" a month at this pace)":""))
+                      :"Ringgit figure: not calculated (rate and/or acceptable waiting left blank)",
+      "",
+      "Slowest handovers:",
+    ];
+    r.handovers.slice(0,6).forEach(function(h){
+      lines.push("  "+h.from+" -> "+h.to+": avg "+fmtHours(h.avg)+", "+h.count+" orders"+
+        (r.excess!=null?", excess "+fmtHours(h.excess):""));
+    });
+    lines.push("","Illustrative only. A full DR9 one-process study checks the record, confirms targets and rates with the process owner, and separates work time from waiting before any figure is called real. No saving is promised.",
+      "DR9 — process improvement, measured first. https://digitalroot9.com/");
+    download("mini-process-xray-summary.txt",lines.join("\n"));
+  });
+})();
+}
+</script>
+</body>
+</html>
